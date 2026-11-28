@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
-  <title>Class Notes — Competitive Programming</title>
-  <style>
+  <meta name="theme-color" content="#0E1216">
+  <title>CP Notes — Competitive Programming Console</title>
+  <style media="not all">
     :root {
       --background: #07090d;
       --surface: #10131a;
@@ -28,6 +29,7 @@
       --s35: #22d3ee;
       --s36: #2dd4bf;
       --s37: #a3e635;
+      --s38: #fb923c;
       --s43: #34d399;
       --s44: #fbbf24;
       --s45: #f472b6;
@@ -53,7 +55,7 @@
       color: var(--text);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.68;
-      timeline-scope: --s24, --s25, --s35, --s36, --s37, --s43, --s44, --s45;
+      timeline-scope: --s24, --s25, --s35, --s36, --s37, --s38, --s43, --s44, --s45;
     }
 
     .page {
@@ -189,6 +191,7 @@
     #session-35 { --accent: var(--s35); --accent-soft: rgba(34, 211, 238, 0.12); }
     #session-36 { --accent: var(--s36); --accent-soft: rgba(45, 212, 191, 0.12); }
     #session-37 { --accent: var(--s37); --accent-soft: rgba(163, 230, 53, 0.12); }
+    #session-38 { --accent: var(--s38); --accent-soft: rgba(251, 146, 60, 0.12); }
     #session-43 { --accent: var(--s43); --accent-soft: rgba(52, 211, 153, 0.12); }
     #session-44 { --accent: var(--s44); --accent-soft: rgba(251, 191, 36, 0.12); }
     #session-45 { --accent: var(--s45); --accent-soft: rgba(244, 114, 182, 0.12); }
@@ -517,6 +520,7 @@
     .pill-35, .nav-35 { --hue: var(--s35); }
     .pill-36, .nav-36 { --hue: var(--s36); }
     .pill-37, .nav-37 { --hue: var(--s37); }
+    .pill-38, .nav-38 { --hue: var(--s38); }
     .pill-43, .nav-43 { --hue: var(--s43); }
     .pill-44, .nav-44 { --hue: var(--s44); }
     .pill-45, .nav-45 { --hue: var(--s45); }
@@ -562,7 +566,7 @@
 
     .pills {
       display: grid;
-      grid-template-columns: repeat(8, 1fr);
+      grid-template-columns: repeat(9, 1fr);
       gap: 6px;
       padding: 0 16px 14px;
       border-bottom: 1px solid var(--border);
@@ -897,6 +901,7 @@
       #session-35 { view-timeline-name: --s35; }
       #session-36 { view-timeline-name: --s36; }
       #session-37 { view-timeline-name: --s37; }
+      #session-38 { view-timeline-name: --s38; }
       #session-43 { view-timeline-name: --s43; }
       #session-44 { view-timeline-name: --s44; }
       #session-45 { view-timeline-name: --s45; }
@@ -905,7 +910,7 @@
          section is "current" whenever it crosses that line — works for sections
          shorter than the viewport, which `contain` does not. The ±36px offsets
          swallow the 72px margin between sessions so the highlight never blanks. */
-      #session-24, #session-25, #session-35, #session-36, #session-37, #session-43, #session-44, #session-45 {
+      #session-24, #session-25, #session-35, #session-36, #session-37, #session-38, #session-43, #session-44, #session-45 {
         view-timeline-inset: 25% 75%;
       }
 
@@ -914,6 +919,7 @@
       .pill-35, .nav-35 > summary { animation: nav-on linear; animation-timeline: --s35; }
       .pill-36, .nav-36 > summary { animation: nav-on linear; animation-timeline: --s36; }
       .pill-37, .nav-37 > summary { animation: nav-on linear; animation-timeline: --s37; }
+      .pill-38, .nav-38 > summary { animation: nav-on linear; animation-timeline: --s38; }
       .pill-43, .nav-43 > summary { animation: nav-on linear; animation-timeline: --s43; }
       .pill-44, .nav-44 > summary { animation: nav-on linear; animation-timeline: --s44; }
       .pill-45, .nav-45 > summary { animation: nav-on linear; animation-timeline: --s45; }
@@ -923,13 +929,14 @@
       .nav-35 .nav-dot { animation: nav-dot-on linear; animation-timeline: --s35; }
       .nav-36 .nav-dot { animation: nav-dot-on linear; animation-timeline: --s36; }
       .nav-37 .nav-dot { animation: nav-dot-on linear; animation-timeline: --s37; }
+      .nav-38 .nav-dot { animation: nav-dot-on linear; animation-timeline: --s38; }
       .nav-43 .nav-dot { animation: nav-dot-on linear; animation-timeline: --s43; }
       .nav-44 .nav-dot { animation: nav-dot-on linear; animation-timeline: --s44; }
       .nav-45 .nav-dot { animation: nav-dot-on linear; animation-timeline: --s45; }
 
-      .pill-24, .pill-25, .pill-35, .pill-36, .pill-37, .pill-43, .pill-44, .pill-45,
-      .nav-24 > summary, .nav-25 > summary, .nav-35 > summary, .nav-36 > summary, .nav-37 > summary, .nav-43 > summary, .nav-44 > summary, .nav-45 > summary,
-      .nav-24 .nav-dot, .nav-25 .nav-dot, .nav-35 .nav-dot, .nav-36 .nav-dot, .nav-37 .nav-dot, .nav-43 .nav-dot, .nav-44 .nav-dot, .nav-45 .nav-dot {
+      .pill-24, .pill-25, .pill-35, .pill-36, .pill-37, .pill-38, .pill-43, .pill-44, .pill-45,
+      .nav-24 > summary, .nav-25 > summary, .nav-35 > summary, .nav-36 > summary, .nav-37 > summary, .nav-38 > summary, .nav-43 > summary, .nav-44 > summary, .nav-45 > summary,
+      .nav-24 .nav-dot, .nav-25 .nav-dot, .nav-35 .nav-dot, .nav-36 .nav-dot, .nav-37 .nav-dot, .nav-38 .nav-dot, .nav-43 .nav-dot, .nav-44 .nav-dot, .nav-45 .nav-dot {
         animation-range: cover -36px cover calc(100% + 36px);
       }
     }
@@ -1007,19 +1014,1155 @@
       }
     }
   </style>
+  <style>
+    /* ============================================================
+       Problem Set Console — one stylesheet, one token set
+       ============================================================ */
+    :root {
+      --bg: #0E1216;
+      --bg-deep: #0A0E12;
+      --surface: #141A21;
+      --surface-2: #19212A;
+      --surface-3: #1F2832;
+      --border: #29333D;
+      --border-strong: #3B4854;
+      --text: #E8EDF2;
+      --heading: #F7FAFD;
+      --muted: #A2AFBB;
+      --faint: #7E8C99;
+      --accent: #FFB454;
+      --accent-bright: #FFD08A;
+      --accent-soft: rgba(255, 180, 84, 0.10);
+      --accent-line: rgba(255, 180, 84, 0.32);
+      --ok: #7BD8A4;
+      --code-bg: #0A0F14;
+
+      --s24: #7CC7E8;
+      --s25: #8AB4F8;
+      --s35: #7FD1B9;
+      --s36: #9BE07F;
+      --s37: #C9B8FF;
+      --s38: #FFB454;
+      --s43: #FF9E80;
+      --s44: #EFA6D2;
+      --s45: #FFD36E;
+
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+      --fs-0: 10px;
+      --fs-1: 11px;
+      --fs-2: 12.5px;
+      --fs-3: 14.5px;
+      --fs-4: 17px;
+      --fs-5: 21px;
+      --fs-6: clamp(24px, 2.6vw, 30px);
+      --fs-7: clamp(31px, 4.4vw, 46px);
+
+      --sp-1: 4px;
+      --sp-2: 8px;
+      --sp-3: 12px;
+      --sp-4: 16px;
+      --sp-5: 24px;
+      --sp-6: 32px;
+      --sp-7: 48px;
+      --sp-8: 64px;
+
+      --radius: 6px;
+      --radius-sm: 4px;
+      --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.03), 0 10px 30px -22px rgba(0, 0, 0, 0.9);
+      --shadow-2: 0 18px 48px -20px rgba(0, 0, 0, 0.75);
+
+      --nav-h: 56px;
+      --rail-w: 316px;
+      --measure: 74ch;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-h) + 22px);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+      background-size: 48px 48px;
+      background-position: -1px -1px;
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: var(--fs-3);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection { background: var(--accent); color: #201406; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    /* ---------- reading progress (pure CSS, scroll-driven) ---------- */
+    .progress {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      z-index: 80;
+      animation: reading linear both;
+      animation-timeline: scroll(root block);
+    }
+    @keyframes reading { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @supports not (animation-timeline: scroll()) {
+      .progress { display: none; }
+    }
+
+    /* ---------- top bar ---------- */
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--nav-h);
+      z-index: 60;
+      background: rgba(12, 16, 20, 0.94);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .topbar-inner {
+      max-width: 1440px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 var(--sp-5);
+      display: flex;
+      align-items: center;
+      gap: var(--sp-5);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      flex: none;
+    }
+    .brand-mark {
+      width: 30px; height: 30px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--accent-line);
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font: 600 10px/1 var(--mono);
+      letter-spacing: 0.08em;
+    }
+    .brand-text { display: flex; flex-direction: column; gap: 1px; }
+    .brand-name {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--heading);
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font: var(--fs-0)/1.2 var(--mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+    .pills--bar {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      margin-left: auto;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 3px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.015);
+    }
+    .pills--bar::-webkit-scrollbar { display: none; }
+    .pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 3px;
+      font: 500 var(--fs-1)/1 var(--mono);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 140ms ease, background-color 140ms ease;
+    }
+    .pill::after {
+      content: "";
+      position: absolute;
+      left: 9px; right: 9px; bottom: 2px;
+      height: 2px;
+      background: var(--tint, var(--accent));
+      opacity: 0.35;
+      transition: opacity 140ms ease;
+    }
+    .pill:hover, .pill:focus-visible {
+      color: var(--heading);
+      background: var(--surface-2);
+    }
+    .pill:hover::after, .pill:focus-visible::after { opacity: 1; }
+    .pill-24 { --tint: var(--s24); }
+    .pill-25 { --tint: var(--s25); }
+    .pill-35 { --tint: var(--s35); }
+    .pill-36 { --tint: var(--s36); }
+    .pill-37 { --tint: var(--s37); }
+    .pill-38 { --tint: var(--s38); }
+    .pill-43 { --tint: var(--s43); }
+    .pill-44 { --tint: var(--s44); }
+    .pill-45 { --tint: var(--s45); }
+
+    .offline {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font: var(--fs-0)/1 var(--mono);
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .offline::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 3px rgba(123, 216, 164, 0.12);
+    }
+
+    /* ---------- page shell ---------- */
+    .page {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: calc(var(--nav-h) + 28px) var(--sp-5) 0;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--rail-w);
+      gap: var(--sp-6);
+      align-items: start;
+    }
+    main { grid-column: 1; grid-row: 1; min-width: 0; }
+
+    /* ---------- console hero ---------- */
+    .console {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow-1);
+      overflow: hidden;
+    }
+    .console-main {
+      padding: var(--sp-6) var(--sp-6) var(--sp-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+      border-right: 1px solid var(--border);
+    }
+    .console-kicker {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font: var(--fs-0)/1.4 var(--mono);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .console-kicker b {
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .kicker-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 180, 84, 0.14);
+      flex: none;
+    }
+    .kicker-sep { color: var(--border-strong); }
+
+    .console h1 {
+      margin: 0;
+      max-width: 20ch;
+      color: var(--heading);
+      font-size: var(--fs-7);
+      line-height: 1.04;
+      letter-spacing: -0.028em;
+      font-weight: 650;
+      text-wrap: balance;
+    }
+    .console-body {
+      margin: 0;
+      max-width: 58ch;
+      color: var(--muted);
+      font-size: var(--fs-3);
+      line-height: 1.65;
+    }
+    .console-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 var(--sp-4);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text);
+      font: 500 13px/1 var(--sans);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .btn:hover { background: var(--surface-3); border-color: var(--faint); }
+    .btn--primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #201406;
+      font-weight: 600;
+    }
+    .btn--primary:hover { background: var(--accent-bright); border-color: var(--accent-bright); }
+    .btn .arrow { font-family: var(--mono); font-size: 12px; }
+
+    .console-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      margin: var(--sp-2) 0 0;
+      padding-top: var(--sp-4);
+      border-top: 1px solid var(--border);
+    }
+    .console-stats div {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-right: var(--sp-3);
+    }
+    .console-stats dt {
+      font: var(--fs-0)/1.3 var(--mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+    .console-stats dd {
+      margin: 0;
+      font: 600 19px/1.15 var(--mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--heading);
+    }
+
+    /* ledger = session index inside the hero */
+    .ledger { display: flex; flex-direction: column; min-width: 0; }
+    .ledger-head, .ledger-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      padding: 0 var(--sp-4);
+      height: 42px;
+      font: var(--fs-0)/1 var(--mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--faint);
+      flex: none;
+    }
+    .ledger-head { border-bottom: 1px solid var(--border); color: var(--muted); }
+    .ledger-foot { border-top: 1px solid var(--border); }
+    .ledger-list { list-style: none; margin: 0; padding: 0; flex: 1; }
+    .ledger-list li + li { border-top: 1px solid rgba(41, 51, 61, 0.6); }
+    .ledger-list a {
+      display: grid;
+      grid-template-columns: 34px 58px minmax(0, 1fr) 30px;
+      align-items: center;
+      gap: 10px;
+      padding: 9px var(--sp-4);
+      text-decoration: none;
+      color: var(--muted);
+      transition: background-color 130ms ease, color 130ms ease;
+    }
+    .ledger-list a:hover, .ledger-list a:focus-visible {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .ledger-num {
+      font: 500 var(--fs-2)/1 var(--mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--faint);
+    }
+    .ledger-list a:hover .ledger-num { color: var(--accent); }
+    .ledger-date {
+      font: var(--fs-0)/1.3 var(--mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--faint);
+      white-space: nowrap;
+    }
+    .ledger-title {
+      font-size: 12.5px;
+      line-height: 1.35;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+    }
+    .ledger-count {
+      font: var(--fs-0)/1 var(--mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--faint);
+      text-align: right;
+    }
+
+    /* ---------- sticky session rail ---------- */
+    .sidenav {
+      grid-column: 2;
+      grid-row: 1;
+      position: sticky;
+      top: calc(var(--nav-h) + 20px);
+      max-height: calc(100vh - var(--nav-h) - 40px);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow-1);
+      overflow: hidden;
+    }
+    .sidenav-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      padding: 13px var(--sp-4);
+      border-bottom: 1px solid var(--border);
+      flex: none;
+    }
+    .sidenav-title {
+      font: var(--fs-0)/1 var(--mono);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .sidenav-meta {
+      font: var(--fs-0)/1 var(--mono);
+      letter-spacing: 0.04em;
+      color: var(--faint);
+      white-space: nowrap;
+    }
+    .sidenav-scroll {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-bottom: var(--sp-2);
+    }
+
+    .nav-group { border-bottom: 1px solid rgba(41, 51, 61, 0.55); }
+    .nav-group > summary {
+      position: relative;
+      display: grid;
+      grid-template-columns: 8px minmax(0, 1fr);
+      gap: 10px;
+      padding: 11px 30px 11px var(--sp-4);
+      cursor: pointer;
+      list-style: none;
+      transition: background-color 130ms ease;
+    }
+    .nav-group > summary::-webkit-details-marker { display: none; }
+    .nav-group > summary::after {
+      content: "";
+      position: absolute;
+      right: 14px; top: 18px;
+      width: 6px; height: 6px;
+      border-right: 1.5px solid var(--faint);
+      border-bottom: 1.5px solid var(--faint);
+      transform: rotate(45deg);
+      transition: transform 160ms ease, border-color 130ms ease;
+    }
+    .nav-group[open] > summary { background: var(--surface-2); }
+    .nav-group[open] > summary::after {
+      transform: rotate(-135deg);
+      border-color: var(--accent);
+    }
+    .nav-group > summary:hover { background: var(--surface-2); }
+    .nav-dot {
+      width: 6px; height: 6px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: var(--tint, var(--accent));
+    }
+    .nav-name { display: block; min-width: 0; }
+    .nav-num {
+      display: block;
+      font: var(--fs-0)/1.4 var(--mono);
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+    .nav-group[open] .nav-num { color: var(--accent); }
+    .nav-name, .nav-meta { font-size: 12.5px; line-height: 1.4; }
+    .nav-name { color: var(--text); }
+    .nav-meta {
+      display: block;
+      font: var(--fs-0)/1.5 var(--mono);
+      letter-spacing: 0.03em;
+      color: var(--faint);
+    }
+    .nav-body { padding: 0 var(--sp-3) var(--sp-3) 30px; }
+    .nav-overview {
+      display: inline-block;
+      margin: 2px 0 6px;
+      font: var(--fs-0)/1 var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 3px;
+    }
+    .nav-overview:hover { color: var(--accent); border-color: var(--accent-line); }
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      counter-reset: navnote;
+    }
+    .nav-list li { counter-increment: navnote; }
+    .nav-list a {
+      position: relative;
+      display: block;
+      padding: 3px 0 3px 22px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav-list a::before {
+      content: counter(navnote, decimal-leading-zero);
+      position: absolute;
+      left: 0; top: 4px;
+      font: var(--fs-0)/1.45 var(--mono);
+      color: #5E6B78;
+    }
+    .nav-list a:hover { color: var(--heading); }
+    .nav-list a:hover::before { color: var(--accent); }
+    .nav-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      flex: none;
+      padding: 10px var(--sp-4);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      font: var(--fs-0)/1.4 var(--mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+    .nav-foot a {
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      padding: 4px 0;
+    }
+    .nav-foot a:hover { color: var(--accent-bright); text-decoration: underline; }
+
+    /* session tints, shared by rail, pills and section markers */
+    .nav-24 { --tint: var(--s24); }
+    .nav-25 { --tint: var(--s25); }
+    .nav-35 { --tint: var(--s35); }
+    .nav-36 { --tint: var(--s36); }
+    .nav-37 { --tint: var(--s37); }
+    .nav-38 { --tint: var(--s38); }
+    .nav-43 { --tint: var(--s43); }
+    .nav-44 { --tint: var(--s44); }
+    .nav-45 { --tint: var(--s45); }
+
+    /* ---------- session sections ---------- */
+    main > .session {
+      position: relative;
+      margin-top: var(--sp-8);
+      padding-top: var(--sp-5);
+      border-top: 1px solid var(--border);
+      scroll-margin-top: calc(var(--nav-h) + 18px);
+    }
+    .session::before {
+      content: "";
+      position: absolute;
+      top: 6px; right: 0;
+      font: 600 58px/1 var(--mono);
+      letter-spacing: -0.04em;
+      color: rgba(232, 237, 242, 0.045);
+      pointer-events: none;
+      user-select: none;
+    }
+    #session-24 { --tint: var(--s24); }
+    #session-25 { --tint: var(--s25); }
+    #session-35 { --tint: var(--s35); }
+    #session-36 { --tint: var(--s36); }
+    #session-37 { --tint: var(--s37); }
+    #session-38 { --tint: var(--s38); }
+    #session-43 { --tint: var(--s43); }
+    #session-44 { --tint: var(--s44); }
+    #session-45 { --tint: var(--s45); }
+    #session-24::before { content: "S24"; }
+    #session-25::before { content: "S25"; }
+    #session-35::before { content: "S35"; }
+    #session-36::before { content: "S36"; }
+    #session-37::before { content: "S37"; }
+    #session-38::before { content: "S38"; }
+    #session-43::before { content: "S43"; }
+    #session-44::before { content: "S44"; }
+    #session-45::before { content: "S45"; }
+    .session::after {
+      content: "";
+      position: absolute;
+      top: -1px; left: 0;
+      width: 44px; height: 2px;
+      background: var(--tint, var(--accent));
+    }
+    .session .date {
+      margin: 0 0 10px;
+      font: var(--fs-0)/1.4 var(--mono);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+    .session h1, .session h2 {
+      margin: 0;
+      max-width: 24ch;
+      color: var(--heading);
+      font-size: var(--fs-6);
+      line-height: 1.12;
+      letter-spacing: -0.022em;
+      font-weight: 650;
+      text-wrap: balance;
+      position: relative;
+    }
+    .session .subtitle {
+      margin: var(--sp-3) 0 0;
+      max-width: var(--measure);
+      color: var(--muted);
+      font-size: var(--fs-3);
+      line-height: 1.65;
+    }
+    .session--lead { margin-top: var(--sp-7); }
+
+    /* ---------- notes accordion ---------- */
+    .notes {
+      margin-top: var(--sp-5);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      overflow: hidden;
+      counter-reset: note;
+    }
+    .notes > details {
+      counter-increment: note;
+      background: var(--surface);
+      transition: background-color 140ms ease;
+    }
+    .notes > details + details { border-top: 1px solid var(--border); }
+    .notes > details[open] { background: var(--surface-2); }
+    .notes > details > summary {
+      position: relative;
+      display: block;
+      padding: 12px 40px 12px 48px;
+      cursor: pointer;
+      list-style: none;
+      font-size: 13.5px;
+      line-height: 1.45;
+      font-weight: 500;
+      color: var(--text);
+      transition: background-color 130ms ease, color 130ms ease;
+    }
+    .notes > details > summary::-webkit-details-marker { display: none; }
+    .notes > details > summary::before {
+      content: counter(note, decimal-leading-zero);
+      position: absolute;
+      left: var(--sp-4); top: 13px;
+      font: var(--fs-1)/1.45 var(--mono);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      color: var(--faint);
+    }
+    .notes > details > summary::after {
+      content: "";
+      position: absolute;
+      right: var(--sp-4); top: 17px;
+      width: 7px; height: 7px;
+      border-right: 1.5px solid var(--faint);
+      border-bottom: 1.5px solid var(--faint);
+      transform: rotate(45deg);
+      transition: transform 160ms ease, border-color 130ms ease;
+    }
+    .notes > details[open] > summary {
+      color: var(--heading);
+      background: var(--surface-2);
+      box-shadow: inset 2px 0 0 var(--accent);
+    }
+    .notes > details[open] > summary::before { color: var(--accent); }
+    .notes > details[open] > summary::after {
+      transform: rotate(-135deg);
+      border-color: var(--accent);
+    }
+    .notes > details > summary .summary-gist {
+      display: block;
+      margin-top: 3px;
+      font: var(--fs-0)/1.45 var(--mono);
+      letter-spacing: 0.02em;
+      color: var(--faint);
+      font-weight: 400;
+    }
+    .notes > details[open] > summary .summary-gist { color: var(--muted); }
+    .notes > details > summary:hover { background: var(--surface-3); }
+    .notes > details[open] > summary:hover { background: #1D2630; }
+    .notes > details:has(> .content:target) > summary {
+      background: var(--surface-3);
+      box-shadow: inset 2px 0 0 var(--accent);
+    }
+
+    .content {
+      padding: 4px var(--sp-5) var(--sp-5) 48px;
+      font-size: var(--fs-3);
+      line-height: 1.7;
+      animation: content-in 180ms ease-out;
+    }
+    .content > p, .content > ul, .content > ol, .content > h3 { max-width: 72ch; }
+    @keyframes content-in {
+      from { opacity: 0; transform: translateY(-3px); }
+      to { opacity: 1; transform: none; }
+    }
+    .content:target {
+      outline: none;
+      box-shadow: inset 2px 0 0 var(--accent);
+      animation: target-flash 1.4s ease-out;
+    }
+    @keyframes target-flash {
+      0% { background: var(--accent-soft); }
+      100% { background: transparent; }
+    }
+    .content > *:first-child { margin-top: 0; }
+    .content > *:last-child { margin-bottom: 0; }
+
+    /* ---------- note typography ---------- */
+    .content h3 {
+      margin: 26px 0 8px;
+      font-size: var(--fs-4);
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      font-weight: 600;
+      color: var(--heading);
+    }
+    .content h3::before {
+      content: "";
+      display: block;
+      width: 22px; height: 1px;
+      margin-bottom: 10px;
+      background: var(--accent-line);
+    }
+    .content p { margin: 0 0 12px; max-width: 70ch; }
+    .content ul, .content ol { margin: 0 0 12px; padding-left: 22px; }
+    .content li { margin: 5px 0; padding-left: 2px; }
+    .content li::marker { color: var(--faint); }
+    .content strong { color: var(--heading); font-weight: 600; }
+    .content a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 180, 84, 0.32);
+      transition: border-color 130ms ease, color 130ms ease;
+    }
+    .content a:hover { color: var(--accent-bright); border-color: var(--accent-bright); }
+    .content em { color: var(--text); }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.86em;
+      padding: 1px 5px;
+      border: 1px solid rgba(59, 72, 84, 0.55);
+      border-radius: 3px;
+      background: var(--code-bg);
+      color: #F4DDBB;
+      white-space: nowrap;
+    }
+    pre {
+      margin: 0 0 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--code-bg);
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+    pre code {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: #D7E2EC;
+      white-space: pre;
+      font-size: 1em;
+    }
+
+    .note {
+      margin: 0 0 16px;
+      padding: 12px 14px;
+      border-left: 2px solid var(--accent);
+      background: linear-gradient(90deg, rgba(255, 180, 84, 0.075), rgba(255, 180, 84, 0.015));
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .example {
+      margin: 14px 0;
+      padding: 13px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.018);
+    }
+    .example > strong, .why > strong {
+      display: block;
+      margin-bottom: 6px;
+      font: var(--fs-0)/1.4 var(--mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .example > p:last-child, .why > p:last-child { margin-bottom: 0; }
+
+    .why {
+      margin: 14px 0;
+      padding: 13px 16px;
+      border: 1px solid rgba(255, 180, 84, 0.18);
+      border-left: 2px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      background: rgba(255, 180, 84, 0.045);
+    }
+    .why > strong { color: var(--accent); }
+    .example p, .why p { font-size: 13.5px; line-height: 1.65; }
+
+    .formula {
+      margin: 12px 0 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--code-bg);
+      font: 12.5px/1.75 var(--mono);
+      color: #FFE0B0;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 1px 6px;
+      border: 1px solid rgba(255, 180, 84, 0.28);
+      border-radius: 3px;
+      background: rgba(255, 180, 84, 0.06);
+      color: var(--accent);
+      font: var(--fs-0)/1.5 var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      vertical-align: 1px;
+      white-space: nowrap;
+    }
+
+    .handoff {
+      margin: 14px 0 0;
+      padding: 12px 14px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.015);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      margin: 12px 0 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+      background: var(--bg-deep);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 8px 12px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(41, 51, 61, 0.7);
+    }
+    th {
+      font: var(--fs-0)/1.5 var(--mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.025);
+      white-space: nowrap;
+    }
+    td { color: var(--text); }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .links {
+      display: grid;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+    .link-block {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.015);
+      min-width: 0;
+    }
+    .link-label {
+      display: block;
+      margin-bottom: 2px;
+      font: var(--fs-0)/1.5 var(--mono);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+    .link-block a {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      word-break: break-all;
+      border-bottom: 0;
+      color: #9FC7E8;
+    }
+    .link-block a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+
+    .homework-category {
+      margin: 18px 0 6px;
+      font: var(--fs-0)/1.5 var(--mono);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .homework-category::before {
+      content: "§ ";
+      color: var(--faint);
+    }
+
+    /* ---------- footer ---------- */
+    footer {
+      margin-top: var(--sp-8);
+      padding: var(--sp-5) 0 var(--sp-7);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px var(--sp-4);
+      font: var(--fs-0)/1.6 var(--mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+    footer span + span::before {
+      content: "/";
+      margin-right: var(--sp-4);
+      color: var(--border-strong);
+    }
+
+    /* ---------- narrow-screen session drawer ---------- */
+    .navfab-open {
+      position: fixed;
+      right: 16px; bottom: 16px;
+      z-index: 55;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 16px;
+      border: 1px solid var(--accent-line);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      color: var(--heading);
+      font: 500 var(--fs-1)/1 var(--mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: var(--shadow-2);
+    }
+    .navfab-open::before {
+      content: "";
+      width: 12px; height: 8px;
+      border-top: 1.5px solid var(--accent);
+      border-bottom: 1.5px solid var(--accent);
+      box-shadow: 0 3px 0 -1px var(--accent), 0 -3px 0 -1px var(--accent);
+    }
+    .navfab-shell { display: none; }
+    .navfab-shell:target {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+    }
+    .navfab-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 8, 11, 0.72);
+      backdrop-filter: blur(3px);
+    }
+    .navfab-panel {
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: min(380px, 90vw);
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--shadow-2);
+      animation: drawer-in 200ms ease-out;
+      overflow: hidden;
+    }
+    @keyframes drawer-in {
+      from { transform: translateX(24px); opacity: 0.6; }
+      to { transform: none; opacity: 1; }
+    }
+    .navfab-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      padding: 0 var(--sp-4);
+      height: var(--nav-h);
+      border-bottom: 1px solid var(--border);
+      font: var(--fs-0)/1 var(--mono);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      flex: none;
+    }
+    .navfab-head a {
+      color: var(--accent);
+      text-decoration: none;
+      font: var(--fs-1)/1 var(--mono);
+      letter-spacing: 0.08em;
+      padding: 10px;
+      margin-right: -10px;
+    }
+    .navfab-panel .sidenav-scroll { padding-bottom: var(--sp-6); }
+
+    /* ---------- scrollbars ---------- */
+    * { scrollbar-width: thin; scrollbar-color: #3A4652 transparent; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-thumb {
+      background: #333F4B;
+      border: 3px solid var(--bg);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: #4A5865; }
+    ::-webkit-scrollbar-track { background: transparent; }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 1180px) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .sidenav { display: none; }
+      .navfab-open { display: inline-flex; }
+      .console { grid-template-columns: minmax(0, 1fr); }
+      .console-main { border-right: 0; border-bottom: 1px solid var(--border); }
+    }
+    @media (max-width: 860px) {
+      .topbar-inner { padding: 0 var(--sp-4); gap: var(--sp-3); }
+      .page { padding-left: var(--sp-4); padding-right: var(--sp-4); }
+      .console-main { padding: var(--sp-5) var(--sp-4); }
+      .console-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--sp-3); }
+      .console-stats div:nth-child(2) { border-right: 0; }
+      .session::before { font-size: 42px; top: 10px; }
+    }
+    @media (max-width: 640px) {
+      .brand-sub { display: none; }
+      .offline { display: none; }
+      .pills--bar { margin-left: auto; max-width: 52vw; }
+      .pill { min-width: 32px; padding: 0 6px; }
+      .console h1 { max-width: none; }
+      .console-kicker { letter-spacing: 0.1em; }
+      .console-actions .btn { flex: 1 1 auto; }
+      .ledger-list a { grid-template-columns: 30px minmax(0, 1fr) 28px; gap: 8px; }
+      .ledger-date { display: none; }
+      .session { margin-top: var(--sp-7); }
+      .session .subtitle { font-size: 14px; }
+      .notes { margin-top: var(--sp-4); }
+      .notes > details > summary { padding: 12px 34px 12px 40px; font-size: 13px; }
+      .notes > details > summary::before { left: 13px; }
+      .notes > details > summary::after { right: 13px; }
+      .content { padding: 4px 15px 20px 16px; }
+      .content h3 { font-size: 15.5px; }
+      .content > .note { padding: 11px 12px; }
+      .two-column { grid-template-columns: minmax(0, 1fr); }
+      .badge { display: inline-block; margin: 4px 0 0; }
+      .table-wrap { margin-right: -2px; }
+      footer { font-size: 9px; }
+      .navfab-panel { width: 92vw; }
+    }
+    @media (max-width: 380px) {
+      .pills--bar { max-width: 46vw; }
+      .console-stats { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
 <body id="top">
   <div class="progress" aria-hidden="true"></div>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-          </svg>
+      <a class="brand" href="#top" aria-label="CP Notes — top of page">
+        <span class="brand-mark" aria-hidden="true">CP</span>
+        <span class="brand-text">
+          <span class="brand-name">CP Notes</span>
+          <span class="brand-sub">Problem console</span>
         </span>
-        <span class="brand-name">Class Notes</span>
       </a>
       <nav class="pills pills--bar" aria-label="Jump to a session">
         <a class="pill pill-24" href="#session-24" title="Sep 18, 2026 — Prefix Arrays &amp; Range Queries">24</a>
@@ -1027,24 +2170,25 @@
         <a class="pill pill-35" href="#session-35" title="Oct 13, 2026 — Two Pointers &amp; Sliding Window">35</a>
         <a class="pill pill-36" href="#session-36" title="Oct 14, 2026 — Two Pointers: Problem Solving">36</a>
         <a class="pill pill-37" href="#session-37" title="Oct 17, 2026 — Diving deep into Binary Search">37</a>
+        <a class="pill pill-38" href="#session-38" title="Oct 23, 2026 — Binary Search Over the Answer">38</a>
         <a class="pill pill-43" href="#session-43" title="Nov 2, 2026 — Number Theory &amp; Sieve">43</a>
         <a class="pill pill-44" href="#session-44" title="Nov 4, 2026 — SPF, Divisor Framework &amp; GCD">44</a>
         <a class="pill pill-45" href="#session-45" title="Nov 6, 2026 — Subsequence GCDs, Segmented Sieve &amp; Modulo Arithmetic">45</a>
       </nav>
-      <div class="offline">Saved locally · Works offline</div>
+      <div class="offline"><span>Offline</span> · 108 notes</div>
     </div>
   </header>
 
   <span id="nav-closed" class="nav-null" aria-hidden="true"></span>
-  <a class="navfab-open" href="#session-menu">Concepts</a>
+  <a class="navfab-open" href="#session-menu">Session index</a>
   <div class="navfab-shell" id="session-menu">
-    <a class="navfab-scrim" href="#nav-closed" aria-label="Close the concept index"></a>
+    <a class="navfab-scrim" href="#nav-closed" aria-label="Close the session index"></a>
     <div class="navfab-panel">
-      <div class="navfab-head"><span>Concept index</span><a href="#nav-closed">Close ×</a></div>
+      <div class="navfab-head"><span>Session index · 9 / 108</span><a href="#nav-closed">Close ×</a></div>
       <details class="nav-group nav-24">
         <summary>
           <span class="nav-dot" aria-hidden="true"></span>
-          <span class="nav-name"><span class="nav-num">Session 24</span>Prefix Arrays &amp; Range Queries</span>
+          <span class="nav-name"><span class="nav-num">Session 24</span>Prefix Arrays &amp; Range Queries<span class="nav-meta">18 Sep · 14 notes</span></span>
         </summary>
         <div class="nav-body">
           <a class="nav-overview" href="#session-24">Sep 18, 2026 · overview</a>
@@ -1069,7 +2213,7 @@
       <details class="nav-group nav-25">
         <summary>
           <span class="nav-dot" aria-hidden="true"></span>
-          <span class="nav-name"><span class="nav-num">Session 25</span>Prefix Arrays: Practice Session - 1</span>
+          <span class="nav-name"><span class="nav-num">Session 25</span>Prefix Arrays: Practice Session - 1<span class="nav-meta">19 Sep · 13 notes</span></span>
         </summary>
         <div class="nav-body">
           <a class="nav-overview" href="#session-25">Sep 19, 2026 · overview</a>
@@ -1093,7 +2237,7 @@
       <details class="nav-group nav-35">
         <summary>
           <span class="nav-dot" aria-hidden="true"></span>
-          <span class="nav-name"><span class="nav-num">Session 35</span>Two Pointers &amp; Sliding Window</span>
+          <span class="nav-name"><span class="nav-num">Session 35</span>Two Pointers &amp; Sliding Window<span class="nav-meta">13 Oct · 13 notes</span></span>
         </summary>
         <div class="nav-body">
           <a class="nav-overview" href="#session-35">Oct 13, 2026 · overview</a>
@@ -1117,7 +2261,7 @@
       <details class="nav-group nav-36">
         <summary>
           <span class="nav-dot" aria-hidden="true"></span>
-          <span class="nav-name"><span class="nav-num">Session 36</span>Two Pointers: Problem Solving</span>
+          <span class="nav-name"><span class="nav-num">Session 36</span>Two Pointers: Problem Solving<span class="nav-meta">14 Oct · 10 notes</span></span>
         </summary>
         <div class="nav-body">
           <a class="nav-overview" href="#session-36">Oct 14, 2026 · overview</a>
@@ -1138,7 +2282,7 @@
       <details class="nav-group nav-37">
         <summary>
           <span class="nav-dot" aria-hidden="true"></span>
-          <span class="nav-name"><span class="nav-num">Session 37</span>Diving deep into Binary Search</span>
+          <span class="nav-name"><span class="nav-num">Session 37</span>Diving deep into Binary Search<span class="nav-meta">17 Oct · 12 notes</span></span>
         </summary>
         <div class="nav-body">
           <a class="nav-overview" href="#session-37">Oct 17, 2026 · overview</a>
@@ -1158,10 +2302,32 @@
           </ol>
         </div>
       </details>
+      <details class="nav-group nav-38">
+        <summary>
+          <span class="nav-dot" aria-hidden="true"></span>
+          <span class="nav-name"><span class="nav-num">Session 38</span>Binary Search Over the Answer<span class="nav-meta">23 Oct · 11 notes</span></span>
+        </summary>
+        <div class="nav-body">
+          <a class="nav-overview" href="#session-38">Oct 23, 2026 · overview</a>
+          <ol class="nav-list">
+            <li><a href="#c38-1">What changes when the answer is what you search</a></li>
+            <li><a href="#c38-2">Class recap: the decision rule, FFFFTTTT and the two bounds</a></li>
+            <li><a href="#c38-3">The check function: the only line that is yours</a></li>
+            <li><a href="#c38-4">Minimising: the first true over candidate answers</a></li>
+            <li><a href="#c38-5">Maximising: the last true over candidate answers</a></li>
+            <li><a href="#c38-6">Worked example: k parts, smallest largest sum</a></li>
+            <li><a href="#c38-7">Real-valued answers: count iterations, not epsilon</a></li>
+            <li><a href="#c38-8">Sizing the search space, and keeping it inside the types</a></li>
+            <li><a href="#c38-9">Five ways this goes wrong</a></li>
+            <li><a href="#c38-10">Homework: search in a rotated sorted array</a></li>
+            <li><a href="#c38-11">Homework and next class</a></li>
+          </ol>
+        </div>
+      </details>
       <details class="nav-group nav-43">
         <summary>
           <span class="nav-dot" aria-hidden="true"></span>
-          <span class="nav-name"><span class="nav-num">Session 43</span>Number Theory &amp; Sieve</span>
+          <span class="nav-name"><span class="nav-num">Session 43</span>Number Theory &amp; Sieve<span class="nav-meta">2 Nov · 10 notes</span></span>
         </summary>
         <div class="nav-body">
           <a class="nav-overview" href="#session-43">Nov 2, 2026 · overview</a>
@@ -1182,7 +2348,7 @@
       <details class="nav-group nav-44">
         <summary>
           <span class="nav-dot" aria-hidden="true"></span>
-          <span class="nav-name"><span class="nav-num">Session 44</span>SPF, Divisor Framework &amp; GCD</span>
+          <span class="nav-name"><span class="nav-num">Session 44</span>SPF, Divisor Framework &amp; GCD<span class="nav-meta">4 Nov · 13 notes</span></span>
         </summary>
         <div class="nav-body">
           <a class="nav-overview" href="#session-44">Nov 4, 2026 · overview</a>
@@ -1206,7 +2372,7 @@
       <details class="nav-group nav-45">
         <summary>
           <span class="nav-dot" aria-hidden="true"></span>
-          <span class="nav-name"><span class="nav-num">Session 45</span>Subsequence GCDs, Segmented Sieve &amp; Modulo Arithmetic</span>
+          <span class="nav-name"><span class="nav-num">Session 45</span>Subsequence GCDs, Segmented Sieve &amp; Modulo Arithmetic<span class="nav-meta">6 Nov · 12 notes</span></span>
         </summary>
         <div class="nav-body">
           <a class="nav-overview" href="#session-45">Nov 6, 2026 · overview</a>
@@ -1233,24 +2399,14 @@
     <div class="layout">
     <aside class="sidenav" aria-label="Session navigation">
       <div class="sidenav-head">
-        <span class="sidenav-title">Sessions</span>
-        <span class="sidenav-meta">8 · 97 notes</span>
+        <span class="sidenav-title">Session index</span>
+        <span class="sidenav-meta">9 sessions · 108 notes</span>
       </div>
-      <nav class="pills" aria-label="Jump to a session">
-        <a class="pill pill-24" href="#session-24" title="Sep 18, 2026 — Prefix Arrays &amp; Range Queries">24</a>
-        <a class="pill pill-25" href="#session-25" title="Sep 19, 2026 — Prefix Arrays: Practice Session - 1">25</a>
-        <a class="pill pill-35" href="#session-35" title="Oct 13, 2026 — Two Pointers &amp; Sliding Window">35</a>
-        <a class="pill pill-36" href="#session-36" title="Oct 14, 2026 — Two Pointers: Problem Solving">36</a>
-        <a class="pill pill-37" href="#session-37" title="Oct 17, 2026 — Diving deep into Binary Search">37</a>
-        <a class="pill pill-43" href="#session-43" title="Nov 2, 2026 — Number Theory &amp; Sieve">43</a>
-        <a class="pill pill-44" href="#session-44" title="Nov 4, 2026 — SPF, Divisor Framework &amp; GCD">44</a>
-        <a class="pill pill-45" href="#session-45" title="Nov 6, 2026 — Subsequence GCDs, Segmented Sieve &amp; Modulo Arithmetic">45</a>
-      </nav>
       <div class="sidenav-scroll">
         <details class="nav-group nav-24">
           <summary>
             <span class="nav-dot" aria-hidden="true"></span>
-            <span class="nav-name"><span class="nav-num">Session 24</span>Prefix Arrays &amp; Range Queries</span>
+            <span class="nav-name"><span class="nav-num">Session 24</span>Prefix Arrays &amp; Range Queries<span class="nav-meta">18 Sep · 14 notes</span></span>
           </summary>
           <div class="nav-body">
             <a class="nav-overview" href="#session-24">Sep 18, 2026 · overview</a>
@@ -1275,7 +2431,7 @@
         <details class="nav-group nav-25">
           <summary>
             <span class="nav-dot" aria-hidden="true"></span>
-            <span class="nav-name"><span class="nav-num">Session 25</span>Prefix Arrays: Practice Session - 1</span>
+            <span class="nav-name"><span class="nav-num">Session 25</span>Prefix Arrays: Practice Session - 1<span class="nav-meta">19 Sep · 13 notes</span></span>
           </summary>
           <div class="nav-body">
             <a class="nav-overview" href="#session-25">Sep 19, 2026 · overview</a>
@@ -1299,7 +2455,7 @@
         <details class="nav-group nav-35">
           <summary>
             <span class="nav-dot" aria-hidden="true"></span>
-            <span class="nav-name"><span class="nav-num">Session 35</span>Two Pointers &amp; Sliding Window</span>
+            <span class="nav-name"><span class="nav-num">Session 35</span>Two Pointers &amp; Sliding Window<span class="nav-meta">13 Oct · 13 notes</span></span>
           </summary>
           <div class="nav-body">
             <a class="nav-overview" href="#session-35">Oct 13, 2026 · overview</a>
@@ -1323,7 +2479,7 @@
         <details class="nav-group nav-36">
           <summary>
             <span class="nav-dot" aria-hidden="true"></span>
-            <span class="nav-name"><span class="nav-num">Session 36</span>Two Pointers: Problem Solving</span>
+            <span class="nav-name"><span class="nav-num">Session 36</span>Two Pointers: Problem Solving<span class="nav-meta">14 Oct · 10 notes</span></span>
           </summary>
           <div class="nav-body">
             <a class="nav-overview" href="#session-36">Oct 14, 2026 · overview</a>
@@ -1344,7 +2500,7 @@
         <details class="nav-group nav-37">
           <summary>
             <span class="nav-dot" aria-hidden="true"></span>
-            <span class="nav-name"><span class="nav-num">Session 37</span>Diving deep into Binary Search</span>
+            <span class="nav-name"><span class="nav-num">Session 37</span>Diving deep into Binary Search<span class="nav-meta">17 Oct · 12 notes</span></span>
           </summary>
           <div class="nav-body">
             <a class="nav-overview" href="#session-37">Oct 17, 2026 · overview</a>
@@ -1364,10 +2520,32 @@
             </ol>
           </div>
         </details>
+        <details class="nav-group nav-38">
+          <summary>
+            <span class="nav-dot" aria-hidden="true"></span>
+            <span class="nav-name"><span class="nav-num">Session 38</span>Binary Search Over the Answer<span class="nav-meta">23 Oct · 11 notes</span></span>
+          </summary>
+          <div class="nav-body">
+            <a class="nav-overview" href="#session-38">Oct 23, 2026 · overview</a>
+            <ol class="nav-list">
+              <li><a href="#c38-1">What changes when the answer is what you search</a></li>
+              <li><a href="#c38-2">Class recap: the decision rule, FFFFTTTT and the two bounds</a></li>
+              <li><a href="#c38-3">The check function: the only line that is yours</a></li>
+              <li><a href="#c38-4">Minimising: the first true over candidate answers</a></li>
+              <li><a href="#c38-5">Maximising: the last true over candidate answers</a></li>
+              <li><a href="#c38-6">Worked example: k parts, smallest largest sum</a></li>
+              <li><a href="#c38-7">Real-valued answers: count iterations, not epsilon</a></li>
+              <li><a href="#c38-8">Sizing the search space, and keeping it inside the types</a></li>
+              <li><a href="#c38-9">Five ways this goes wrong</a></li>
+              <li><a href="#c38-10">Homework: search in a rotated sorted array</a></li>
+              <li><a href="#c38-11">Homework and next class</a></li>
+            </ol>
+          </div>
+        </details>
         <details class="nav-group nav-43">
           <summary>
             <span class="nav-dot" aria-hidden="true"></span>
-            <span class="nav-name"><span class="nav-num">Session 43</span>Number Theory &amp; Sieve</span>
+            <span class="nav-name"><span class="nav-num">Session 43</span>Number Theory &amp; Sieve<span class="nav-meta">2 Nov · 10 notes</span></span>
           </summary>
           <div class="nav-body">
             <a class="nav-overview" href="#session-43">Nov 2, 2026 · overview</a>
@@ -1388,7 +2566,7 @@
         <details class="nav-group nav-44">
           <summary>
             <span class="nav-dot" aria-hidden="true"></span>
-            <span class="nav-name"><span class="nav-num">Session 44</span>SPF, Divisor Framework &amp; GCD</span>
+            <span class="nav-name"><span class="nav-num">Session 44</span>SPF, Divisor Framework &amp; GCD<span class="nav-meta">4 Nov · 13 notes</span></span>
           </summary>
           <div class="nav-body">
             <a class="nav-overview" href="#session-44">Nov 4, 2026 · overview</a>
@@ -1412,7 +2590,7 @@
         <details class="nav-group nav-45">
           <summary>
             <span class="nav-dot" aria-hidden="true"></span>
-            <span class="nav-name"><span class="nav-num">Session 45</span>Subsequence GCDs, Segmented Sieve &amp; Modulo Arithmetic</span>
+            <span class="nav-name"><span class="nav-num">Session 45</span>Subsequence GCDs, Segmented Sieve &amp; Modulo Arithmetic<span class="nav-meta">6 Nov · 12 notes</span></span>
           </summary>
           <div class="nav-body">
             <a class="nav-overview" href="#session-45">Nov 6, 2026 · overview</a>
@@ -1434,19 +2612,57 @@
         </details>
       </div>
       <div class="nav-foot">
-        <span>97 concepts</span>
+        <span>108 concepts</span>
         <a href="#top">Back to top ↑</a>
       </div>
     </aside>
     <main>
+      <section class="console" aria-labelledby="console-title">
+        <div class="console-main">
+          <p class="console-kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            Latest session
+            <span class="kicker-sep">/</span> S45
+            <span class="kicker-sep">/</span> 06 Nov 2026
+          </p>
+          <h1 id="console-title">Subsequence GCDs, Segmented Sieve &amp; Modulo Arithmetic</h1>
+          <p class="console-body">Finishes the subsequences-GCD problem with the multiples trick, extends the sieve to ranges near 10<sup>12</sup>, and opens modular arithmetic with the rules of addition and multiplication.</p>
+          <div class="console-actions">
+            <a class="btn btn--primary" href="#session-45">Open session 45 <span class="arrow" aria-hidden="true">&darr;</span></a>
+            <a class="btn" href="#session-24">Start at session 24</a>
+          </div>
+          <dl class="console-stats">
+            <div><dt>Sessions</dt><dd>09</dd></div>
+            <div><dt>Notes</dt><dd>108</dd></div>
+            <div><dt>Examples</dt><dd>83</dd></div>
+            <div><dt>Formulas</dt><dd>93</dd></div>
+          </dl>
+        </div>
+        <aside class="ledger" aria-label="Session ledger">
+          <div class="ledger-head"><span>Session ledger</span><span>Notes</span></div>
+          <ol class="ledger-list">
+            <li><a href="#session-24"><span class="ledger-num">24</span><span class="ledger-date">18 Sep</span><span class="ledger-title">Prefix Arrays &amp; Range Queries</span><span class="ledger-count">14</span></a></li>
+            <li><a href="#session-25"><span class="ledger-num">25</span><span class="ledger-date">19 Sep</span><span class="ledger-title">Prefix Arrays: Practice Session</span><span class="ledger-count">13</span></a></li>
+            <li><a href="#session-35"><span class="ledger-num">35</span><span class="ledger-date">13 Oct</span><span class="ledger-title">Two Pointers &amp; Sliding Window</span><span class="ledger-count">13</span></a></li>
+            <li><a href="#session-36"><span class="ledger-num">36</span><span class="ledger-date">14 Oct</span><span class="ledger-title">Two Pointers: Problem Solving</span><span class="ledger-count">10</span></a></li>
+            <li><a href="#session-37"><span class="ledger-num">37</span><span class="ledger-date">17 Oct</span><span class="ledger-title">Diving deep into Binary Search</span><span class="ledger-count">12</span></a></li>
+            <li><a href="#session-38"><span class="ledger-num">38</span><span class="ledger-date">23 Oct</span><span class="ledger-title">Binary Search Over the Answer</span><span class="ledger-count">11</span></a></li>
+            <li><a href="#session-43"><span class="ledger-num">43</span><span class="ledger-date">2 Nov</span><span class="ledger-title">Number Theory &amp; Sieve</span><span class="ledger-count">10</span></a></li>
+            <li><a href="#session-44"><span class="ledger-num">44</span><span class="ledger-date">4 Nov</span><span class="ledger-title">SPF, Divisor Framework &amp; GCD</span><span class="ledger-count">13</span></a></li>
+            <li><a href="#session-45"><span class="ledger-num">45</span><span class="ledger-date">6 Nov</span><span class="ledger-title">Subsequence GCDs, Segmented Sieve</span><span class="ledger-count">12</span></a></li>
+          </ol>
+          <div class="ledger-foot"><span>Sep – Nov 2026</span><span>108</span></div>
+        </aside>
+      </section>
+
       <section class="session session--lead" id="session-24">
       <p class="date">Sep 18, 2026 · Session - 24</p>
-      <h1>Prefix Arrays &amp; Range Queries</h1>
+      <h2>Prefix Arrays &amp; Range Queries</h2>
       <p class="subtitle">Range queries from brute force to constant time: prefix sums, the zero-safe prefix product, why min, max and GCD resist prefixes, XOR's self-cancellation, and the per-bit frequency trick for AND and OR.</p>
 
       <div class="notes">
-        <details open>
-          <summary>Range queries: one array, many questions</summary>
+        <details>
+          <summary>Range queries: one array, many questions<span class="summary-gist">Brute force first, then O(1) per query</span></summary>
           <div class="content" id="c24-1">
             <div class="note">A range query asks for one aggregate over a contiguous part of an array, and the same array has to answer <code>q</code> of them.</div>
 
@@ -1997,7 +3213,7 @@ OR : bit b = 1  ⇔  set in range &gt; 0</div>
 
         <div class="notes">
           <details>
-            <summary>Most frequent character in a range <span class="badge">Session 24 homework</span></summary>
+            <summary>Most frequent character in a range <span class="badge">Session 24 homework</span><span class="summary-gist">Nine problems, one prefix pattern</span></summary>
             <div class="content" id="c25-1">
               <div class="note">Shrink the question until it becomes a range sum. "How many <code>a</code>'s are in this range?" is a prefix-sum query on a 0/1 array.</div>
 
@@ -2516,7 +3732,7 @@ total           : O(n log n + q log n)</div>
 
         <div class="notes">
           <details>
-            <summary>What two pointers actually are</summary>
+            <summary>What two pointers actually are<span class="summary-gist">Move the pointer that hurts</span></summary>
             <div class="content" id="c35-1">
               <div class="note">A "pointer" here is a position in an array — an index such as <code>i</code> or <code>j</code>. It has nothing to do with the pointers that store memory addresses.</div>
 
@@ -3211,7 +4427,7 @@ set {0,17,20,28,30,37}, lower_bound(19) → 20, which lives at index 2   ← wro
 
         <div class="notes">
           <details>
-            <summary>Thinking out loud: the brute-force ladder</summary>
+            <summary>Thinking out loud: the brute-force ladder<span class="summary-gist">Slow, faster, linear — climb in order</span></summary>
             <div class="content" id="c36-1">
               <div class="note">An interviewer is not checking whether you already know the optimal solution. They are judging how well you think out loud — so you narrate the ladder from brute force to optimal one rung at a time, and let them ask "can we do better?" at each step.</div>
 
@@ -3819,7 +5035,7 @@ space : O(n) for the multiset</div>
 
         <div class="notes">
           <details>
-            <summary>Searching recap: linear vs binary</summary>
+            <summary>Searching recap: linear vs binary<span class="summary-gist">Binary search needs the order it exploits</span></summary>
             <div class="content" id="c37-1">
               <div class="note">Unsorted data forces you to look at every element at least once — <code>O(N)</code>, no way around it. Sorted data lets you halve the range at every step — <code>O(log N)</code>. For 10⁶ entries that is about 20 operations instead of a million.</div>
 
@@ -4355,6 +5571,381 @@ false → pink / high piece  → move right           (L = mid + 1)</div>
 
               <h3>Next class</h3>
               <p><strong>Binary search over the answer</strong> was meant to start today, but the interview problems took the time, so it moves to the next class — with the tricks and techniques built on the first-true framework from this session. The next meeting is Friday: Monday's class is cancelled (travelling), Tuesday and Wednesday are holidays, and a Thursday class may be added if possible. Doubts on the two remaining contest problems go to Discord.</p>
+
+              <div class="handoff">Continued in <a href="#c38-1">Session 38 — Binary Search Over the Answer</a>.</div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="session" id="session-38">
+        <p class="date">Oct 23, 2026 · Session - 38</p>
+        <h2>Binary Search Over the Answer</h2>
+        <p class="subtitle">The search space stops being the array and becomes the set of possible answers: one monotone check function, the first-true template for "minimise the maximum", the last-true template for "maximise the minimum", real-valued answers by fixed iteration count, five standard ways it breaks, and the rotated-array search left as homework.</p>
+
+        <div class="notes">
+          <details open>
+            <summary>What changes when the answer is what you search<span class="summary-gist">The answer, not the array, is the search space</span></summary>
+            <div class="content" id="c38-1">
+              <div class="note">Until now the thing being halved was an array of data. From here on it is an array of <em>candidate answers</em> — a range of numbers you never store, because you can test any candidate on demand with a function.</div>
+
+              <h3>Two different search spaces</h3>
+              <p>Every binary search in Session 37 halved <code>[0, n−1]</code> — positions in a sorted array — and asked the element at <code>mid</code> a question. Searching over the answer keeps the mechanics and changes the axis: the candidates are the values the answer could take, usually a contiguous integer range such as "the largest sum that fits" or "the smallest capacity that works".</p>
+              <p>The candidate range is sorted for free: integers are ordered by construction, so there is nothing to sort and no <code>lower_bound</code> to call. What used to be "the array is sorted" becomes "the check is monotone" — false for a while, then true forever, or the other way round. That is the whole substitution.</p>
+
+              <div class="example">
+                <strong>Example: the shape of an answer range</strong>
+                <p>Split the array <code>7 2 5 10 8</code> into two contiguous parts so that the larger part-sum is as small as possible. The answer is a number, not an index. Its safe range is <code>[max element, total sum] = [10, 32]</code>: no limit below 10 can hold the 10, and the sum 32 is always enough because one part holds everything. The answer, 18, is a value that appears nowhere in the array.</p>
+              </div>
+
+              <div class="why">
+                <strong>Why the answer is not in the array</strong>
+                <p>This is the first thing to unlearn. In <code>lower_bound</code> the answer is always an element. Here the answer is a threshold between "still impossible" and "possible", and it can be any number in the range — including one with no relation to the data. Binary search over the answer finds the boundary, not an item.</p>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary>Class recap: the decision rule, FFFFTTTT and the two bounds</summary>
+            <div class="content" id="c38-2">
+              <div class="note">The class reopened with the same revision as before: unsorted data costs <code>O(N)</code>, and binary search applies whenever "you are able to take the decision after talking to the middle guy". Everything below is worked out in full in <a href="#c37-3">Session 37 — the mother problem</a>; this is the one-screen version.</div>
+
+              <h3>The array that was on the board</h3>
+              <p><code>1 3 4 5 5 6 7 9 10 11</code>, target value 6. Three conversations settle it: <code>mid = 4</code> holds 5, too small, so the left half is dead (<code>L = 5</code>); <code>mid = 7</code> holds 9, too big, so the right half is dead (<code>R = 6</code>); <code>mid = 5</code> holds 6, found. Roughly 20 steps for a million elements, against a million for a linear scan.</p>
+
+              <h3>The mother problem</h3>
+              <div class="formula">F F F F F F F F T T T T T T T T  →  first true</div>
+              <p>True and false stand for whatever decision <code>mid</code> can make. Record the position when it says true and keep walking left; when it says false, walk right. Every search in this course is a special case of this line.</p>
+
+              <h3>The two bounds, in the same language</h3>
+              <ul>
+                <li><strong>Lower bound</strong> — first value <code>&gt;= target</code>. The check is <code>a[i] &gt;= target</code>: falses then trues, answer is the first true.</li>
+                <li><strong>Upper bound</strong> — first value <code>&gt; target</code>. The check is <code>a[i] &gt; target</code>: same shape, one comparison different.</li>
+              </ul>
+              <p>Both are <code>O(log N)</code> on a sorted range. The STL exposes them directly — <code>binary_search</code> (yes/no), <code>lower_bound</code>, <code>upper_bound</code> — and the class asked for every one of them to be implemented by hand first, because the answer search in this session is built on exactly the loop you write.</p>
+
+              <div class="links">
+                <div class="link-block">
+                  <span class="link-label">Codeforces EDU — Binary Search, step 1: implement everything</span>
+                  <a href="https://codeforces.com/edu/course/2/lesson/6/1/practice" target="_blank" rel="noopener">https://codeforces.com/edu/course/2/lesson/6/1/practice</a>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary>The check function: the only line that is yours</summary>
+            <div class="content" id="c38-3">
+              <div class="note">The bisection is boilerplate you copy. The work is <code>check(x)</code>: a yes/no answer to "is this candidate possible?", cheap to compute, and monotone across the range.</div>
+
+              <h3>Monotone means one flip</h3>
+              <p>Walking the candidates from small to large, the answers must be all false and then all true — or all true and then all false. One flip, never a zigzag. The two shapes correspond to the two things a problem can ask:</p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Task</th><th>Question the check answers</th><th>Pattern as x grows</th><th>Answer is</th></tr></thead>
+                  <tbody>
+                    <tr><td>Minimise the maximum, smallest capacity, minimum time</td><td>"is <code>x</code> enough?"</td><td><code>F F F T T T</code></td><td>first true</td></tr>
+                    <tr><td>Maximise the minimum, longest piece, largest length</td><td>"is <code>x</code> still possible?"</td><td><code>T T T F F F</code></td><td>last true</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>If no such flip exists, binary search does not apply and no cleverness in the loop can rescue it. Testing the shape on paper — three or four candidate values, written out as <code>F T T T</code> — is the first minute of every one of these problems, and the step that decides whether the session's template is even usable.</p>
+
+              <h3>The check costs what it costs</h3>
+              <p>Give the check to a greedy walk or a single pass and it is <code>O(N)</code>; the search then runs it about 60 times, which is fine for <code>N = 2 × 10^5</code>. Give it a nested loop and it is <code>O(N²)</code>, and no amount of halving saves the run: the total becomes <code>O(60 · N²)</code>. The check is where the algorithm's real complexity lives.</p>
+
+              <div class="why">
+                <strong>Why greediness is usually the check</strong>
+                <p>"Can these items be packed into k parts under limit x?" is answered by filling each part until it would overflow, then opening a new one. If the greedy pass needs more than k parts, no other arrangement can do it with fewer — each part is as full as it can be. That argument is what makes the check valid, and it is worth saying out loud in an interview.</p>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary>Minimising: the first true over candidate answers</summary>
+            <div class="content" id="c38-4">
+              <div class="note">Same loop as the mother problem, with <code>lo</code> and <code>hi</code> standing for candidate values instead of indices. <code>ans</code> records the best true seen, and the walk always ends on the flip.</div>
+
+<pre><code>long long lo = 0, hi = 1000000000000000000LL, ans = -1;
+while (lo &lt;= hi) {
+    long long mid = lo + (hi - lo) / 2;
+    if (check(mid)) { ans = mid; hi = mid - 1; }   // possible: remember it, try smaller
+    else            { lo = mid + 1; }              // impossible: go bigger
+}
+cout &lt;&lt; ans &lt;&lt; "\n";</code></pre>
+
+              <h3>Trace on a predicate that flips at 6</h3>
+              <p>Suppose the candidates run over <code>[0, 10]</code> and every candidate 6 or larger is feasible. The true range is <code>F F F F F F T T T T T</code>, and the answer is 6:</p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Step</th><th>lo</th><th>hi</th><th>mid</th><th>check(mid)</th><th>Move</th></tr></thead>
+                  <tbody>
+                    <tr><td>1</td><td>0</td><td>10</td><td>5</td><td>false</td><td><code>lo = 6</code></td></tr>
+                    <tr><td>2</td><td>6</td><td>10</td><td>8</td><td>true, ans = 8</td><td><code>hi = 7</code></td></tr>
+                    <tr><td>3</td><td>6</td><td>7</td><td>6</td><td>true, ans = 6</td><td><code>hi = 5</code>, range empty</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Three checks over an 11-value range — the same <code>log₂</code> behaviour as before, now over values. <code>ans</code> matters: the loop can end with <code>lo &gt; hi</code> and <code>lo</code> pointing one past the answer, so the recorded value is the safe return.</p>
+
+              <div class="why">
+                <strong>When there may be no feasible answer at all</strong>
+                <p>If the whole range can be false — "impossible even at the maximum" — start <code>ans</code> at <code>−1</code> and check for it afterwards. Problems usually guarantee feasibility; the habit is what keeps the code honest when they do not.</p>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary>Maximising: the last true over candidate answers</summary>
+            <div class="content" id="c38-5">
+              <div class="note">The mirror image: on true, remember it and move <em>right</em> to look for something larger. Feasibility now holds for small values and dies at some point, so the answer is the rightmost true.</div>
+
+              <h3>The problem</h3>
+              <p>Rope lengths <code>8 7 4 9</code>, and seven equal integer-length pieces must be cut from them. What is the longest such piece? A candidate length <code>L</code> is feasible when <code>⌊8/L⌋ + ⌊7/L⌋ + ⌊4/L⌋ + ⌊9/L⌋ ≥ 7</code>. As <code>L</code> grows the count only falls, so the pattern is trues then falses.</p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>L</th><th>8/L + 7/L + 4/L + 9/L</th><th>Pieces</th><th>≥ 7?</th></tr></thead>
+                  <tbody>
+                    <tr><td>1</td><td>8 + 7 + 4 + 9</td><td>28</td><td>true</td></tr>
+                    <tr><td>2</td><td>4 + 3 + 2 + 4</td><td>13</td><td>true</td></tr>
+                    <tr><td>3</td><td>2 + 2 + 1 + 3</td><td>8</td><td>true</td></tr>
+                    <tr><td>4</td><td>2 + 1 + 1 + 2</td><td>6</td><td>false</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+<pre><code>long long lo = 0, hi = *max_element(a.begin(), a.end()), ans = 0;
+while (lo &lt;= hi) {
+    long long mid = lo + (hi - lo) / 2;
+    long long pieces = 0;
+    for (int x : a) pieces += x / mid;          // guard mid == 0 in real code
+    if (pieces &gt;= k) { ans = mid; lo = mid + 1; }   // possible: try longer
+    else             { hi = mid - 1; }              // too long: go shorter
+}
+cout &lt;&lt; ans &lt;&lt; "\n";</code></pre>
+
+              <p>Trace: <code>lo = 0, hi = 9</code>, <code>mid = 4</code> gives 6 pieces, false, <code>hi = 3</code>; <code>mid = 1</code> gives 28, ans = 1, <code>lo = 2</code>; <code>mid = 2</code> gives 13, ans = 2, <code>lo = 3</code>; <code>mid = 3</code> gives 8, ans = 3, <code>lo = 4</code>; range empty, answer 3.</p>
+
+              <div class="why">
+                <strong>Division by zero in the first step</strong>
+                <p><code>mid</code> can reach 0 when <code>lo = 0</code> is allowed, and <code>x / 0</code> is undefined behaviour in C++. Start <code>lo</code> at 1 when a zero-length piece is meaningless, or test <code>mid == 0</code> first. A crash inside the check looks like an algorithm bug and is not one.</p>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary>Worked example: k parts, smallest largest sum</summary>
+            <div class="content" id="c38-6">
+              <div class="note">The canonical "minimise the maximum": cut the array into <code>k</code> contiguous parts so that no part's sum exceeds the limit. The check is a greedy pass; the search is the first-true template; the answer 18 is a number that appears nowhere in the data.</div>
+
+              <h3>The statement</h3>
+              <p>Array <code>7 2 5 10 8</code>, <code>k = 2</code>. Parts must stay contiguous and cover the whole array. Return the smallest possible value of the largest part-sum.</p>
+              <p>Two answers are obvious: the brute force tries every placement of the cut, which for <code>n</code> elements and <code>k</code> parts is binomial in size and hopeless beyond small inputs; the optimum can be found by testing thresholds instead. Every threshold <code>x</code> gets the same question — "can the array be split into at most <code>k</code> parts, none above <code>x</code>?" — answered by walking once and starting a new part whenever the current one would overflow.</p>
+
+              <h3>The check</h3>
+<pre><code>bool canSplit(const vector&lt;int&gt;&amp; a, int k, long long limit) {
+    long long sum = 0;
+    int parts = 1;
+    for (int x : a) {
+        if (x &gt; limit) return false;             // one element already too big
+        if (sum + x &gt; limit) { parts++; sum = x; }
+        else sum += x;
+    }
+    return parts &lt;= k;
+}</code></pre>
+              <p>Limits below the largest element are impossible, so <code>lo = max(a) = 10</code>; the total sum 32 always works with one part, so <code>hi = sum(a) = 32</code>.</p>
+
+              <h3>The search</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Step</th><th>lo</th><th>hi</th><th>mid</th><th>Greedy split at that limit</th><th>Verdict</th><th>Move</th></tr></thead>
+                  <tbody>
+                    <tr><td>1</td><td>10</td><td>32</td><td>21</td><td>7+2+5 = 14, then 10+8 = 18</td><td>2 parts → true</td><td><code>hi = 21</code></td></tr>
+                    <tr><td>2</td><td>10</td><td>21</td><td>15</td><td>7+2+5 = 14, then 10 alone, then 8 alone</td><td>3 parts → false</td><td><code>lo = 16</code></td></tr>
+                    <tr><td>3</td><td>16</td><td>21</td><td>18</td><td>7+2+5 = 14, then 10+8 = 18</td><td>2 parts → true</td><td><code>hi = 18</code></td></tr>
+                    <tr><td>4</td><td>16</td><td>18</td><td>17</td><td>14, then 10 alone, then 8 alone</td><td>3 parts → false</td><td><code>lo = 18</code></td></tr>
+                    <tr><td>5</td><td>18</td><td>18</td><td>18</td><td>14, then 18</td><td>true, ans = 18</td><td>range empty</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Answer 18, from the split <code>[7 2 5]</code> and <code>[10 8]</code>. Both parts sit exactly at the limit — that equality is what makes 17 fail and 18 work, and it is why the boundary must be tested, not guessed.</p>
+
+              <h3>Complexity</h3>
+              <div class="formula">O(log(sum − max) · N)  ≈  60 × 2 × 10^5 = 1.2 × 10^7 operations</div>
+              <p>The check is one pass, run about 60 times. The sum is built in <code>long long</code>: with <code>N = 2 × 10^5</code> and values up to <code>10^9</code>, the total reaches <code>2 × 10^14</code> and overflows a 32-bit <code>int</code>.</p>
+
+              <div class="why">
+                <strong>Why the greedy check is exact</strong>
+                <p>Before opening a new part, the current one is as full as the limit allows. Any split of the same prefix therefore needs at least as many parts. If the greedy pass fits in <code>k</code>, some split fits; if it needs more, none does. That "at least as many" step is the proof, and it is the sentence to say out loud when asked why the check is valid.</p>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary>Real-valued answers: count iterations, not epsilon</summary>
+            <div class="content" id="c38-7">
+              <div class="note">When the answer is a real number the candidate range never becomes empty — it shrinks forever. Halve a fixed number of times instead, and stop comparing the gap to an epsilon.</div>
+
+              <h3>Why <code>while (hi − lo &gt; 1e-9)</code> is the wrong loop</h3>
+              <p>A <code>double</code> carries about 53 bits of mantissa, so once the gap falls below the spacing of representable numbers, <code>mid</code> lands on <code>lo</code> or <code>hi</code> and the interval stops shrinking. If the tolerance is smaller than that spacing — and <code>1e-12</code> on a range of 10⁹ is — the condition stays true and the loop never exits. A fixed iteration count cannot hang and is just as accurate.</p>
+
+<pre><code>double lo = 0, hi = 2;
+for (int it = 0; it &lt; 100; it++) {
+    double mid = (lo + hi) / 2;
+    if (mid * mid &lt;= 2) lo = mid;    // too small: push the floor up
+    else                hi = mid;    // too big: pull the ceiling down
+}
+// lo is sqrt(2) to full double precision</code></pre>
+
+              <h3>Why 100 is more than enough</h3>
+              <p>Each iteration halves the remaining error, so after <code>i</code> steps the gap is <code>(hi − lo) / 2^i</code>. For the range <code>[0, 2]</code>, 52 halvings already take the gap below <code>2 / 2^52 ≈ 4.4 × 10^{-16}</code>, which is the resolution of a <code>double</code> near 1; further iterations change nothing. Sixty is the usual choice for answer ranges up to 10¹⁸, where machine precision is still far away; 100 is the safe habit when the range is small.</p>
+
+              <div class="why">
+                <strong>Same trick, one more place it appears</strong>
+                <p>Floating-point bisection also finds roots of monotone functions and the crossing point of two curves. The structure never changes: a monotone predicate over a numeric range, halved a fixed number of times.</p>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary>Sizing the search space, and keeping it inside the types</summary>
+            <div class="content" id="c38-8">
+              <div class="note">The candidate range costs you <code>log₂</code> of its width, so a huge range is cheap — but only if the bounds actually contain the answer and the arithmetic does not overflow on the way.</div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Range width</th><th>Iterations</th><th>Typical source</th></tr></thead>
+                  <tbody>
+                    <tr><td>10⁶</td><td>20</td><td>array values, small constraints</td></tr>
+                    <tr><td>10⁹</td><td>30</td><td>values up to 1e9</td></tr>
+                    <tr><td>10¹⁸</td><td>60</td><td>sums, products, answers in 64 bits</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Sixty checks is nothing, so there is no reason to guess a tight upper bound. A loose but provably sufficient <code>hi</code> — the total sum, the largest value times <code>n</code>, <code>10^18</code> — costs a handful of extra iterations and removes a whole class of wrong answers.</p>
+
+              <h3>Three arithmetic rules</h3>
+              <ul>
+                <li><code>mid = lo + (hi − lo) / 2</code>, never <code>(lo + hi) / 2</code>: the sum overflows near <code>2^63</code>, and the midpoint then lands outside the range.</li>
+                <li>Keep the check's accumulator in <code>long long</code> as soon as sums of <code>10^9</code>-sized values are involved.</li>
+                <li>Multiplication inside a check — areas, costs, <code>mid * mid</code> — is the usual overflow site; cast one operand before multiplying.</li>
+              </ul>
+
+              <div class="why">
+                <strong>The bounds must be feasible-or-not, not optimistic</strong>
+                <p><code>hi</code> has to be a value the check would accept, otherwise the search can return a candidate that does not work. With <code>ans</code> tracking every true, the returned value is always one the check accepted — which turns "did I pick a valid upper bound?" into "did any candidate pass at all?", a question the final <code>ans == −1</code> test answers.</p>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary>Five ways this goes wrong</summary>
+            <div class="content" id="c38-9">
+              <div class="note">Almost every failed submission on this topic is one of five mistakes. Four are structural and visible on paper; the fifth is a complexity judgement made before writing a line.</div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Mistake</th><th>What it looks like</th><th>Fix</th></tr></thead>
+                  <tbody>
+                    <tr><td>The check is not monotone</td><td>Candidates flip true → false → true; the search returns a number that is not the optimum</td><td>Write three or four candidate results on paper and confirm a single flip before coding</td></tr>
+                    <tr><td>Wrong direction of the move</td><td>Minimising problem searched as if maximising; result is the end of the range</td><td>Ask what "true" means: possible → move left when minimising, right when maximising</td></tr>
+                    <tr><td>Answer outside the initial range</td><td>Everything false, or everything true, and <code>ans</code> never set</td><td>Prove <code>lo</code> impossible and <code>hi</code> possible, and initialise <code>ans</code> to −1</td></tr>
+                    <tr><td>Shrinking without progress</td><td>Infinite loop when the update keeps <code>lo = mid</code> with <code>mid</code> rounding down</td><td>Use <code>lo = mid + 1</code> / <code>hi = mid − 1</code> with <code>lo &lt;= hi</code>, or round <code>mid</code> up in the <code>lo = mid</code> variant</td></tr>
+                    <tr><td>Too expensive a check</td><td>Correct answers, TLE at <code>N = 2 × 10^5</code></td><td>One linear pass or a greedy; never a nested scan inside the check</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="why">
+                <strong>The first mistake is the only incurable one</strong>
+                <p>The others are mechanical and the compiler or a small test catches them. A non-monotone check compiles, runs, terminates, and returns a plausible wrong number — with no signal that anything went wrong. That is why the shape gets verified before the template is filled in.</p>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary>Homework: search in a rotated sorted array <span class="badge">HOMEWORK</span></summary>
+            <div class="content" id="c38-10">
+              <div class="note">The cousin of Session 37's minimum problem: find the pivot first, then do one ordinary binary search on the half that can contain the target. Two searches, <code>O(log N)</code> total.</div>
+
+              <h3>The idea</h3>
+              <p>A rotated sorted array is two rising pieces, and the minimum is where the low piece starts. Once its index <code>p</code> is known, the array is two sorted ranges: <code>[0, p−1]</code> and <code>[p, n−1]</code>. The target can only be in the second when it lies between <code>a[p]</code> and <code>a[n−1]</code>; otherwise it is in the first. Choose the range, then let <code>lower_bound</code> or a plain loop do the rest.</p>
+
+<pre><code>int searchRotated(const vector&lt;int&gt;&amp; a, int target) {
+    int n = (int)a.size();
+    int l = 0, r = n - 1, p = 0;                 // p = index of the minimum
+    while (l &lt;= r) {
+        int mid = l + (r - l) / 2;
+        if (a[mid] &lt;= a[n - 1]) { p = mid; r = mid - 1; }
+        else l = mid + 1;
+    }
+    int begin, end;
+    if (target &gt;= a[p] &amp;&amp; target &lt;= a[n - 1]) { begin = p; end = n - 1; }
+    else                                       { begin = 0; end = p - 1; }
+    int i = lower_bound(a.begin() + begin, a.begin() + end + 1, target) - a.begin();
+    return (i &lt;= end &amp;&amp; a[i] == target) ? i : -1;
+}</code></pre>
+
+              <h3>Trace: <code>4 5 6 7 0 1 2</code>, target 0</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Step</th><th>What happens</th><th>State</th></tr></thead>
+                  <tbody>
+                    <tr><td>Pivot search</td><td><code>a[mid] ≤ a[n−1] = 2</code> means the low piece: record and go left</td><td><code>p = 4</code> (value 0)</td></tr>
+                    <tr><td>Choose the half</td><td>0 is inside <code>[a[p], a[n−1]] = [0, 2]</code></td><td>search indices 4…6</td></tr>
+                    <tr><td>Search</td><td><code>lower_bound</code> over <code>0 1 2</code> for 0</td><td>index 4 — found</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>For target 6 the same pivot applies, 6 is not inside <code>[0, 2]</code>, and the search moves to indices 0…3, where <code>lower_bound</code> returns index 2.</p>
+
+              <div class="links">
+                <div class="link-block">
+                  <span class="link-label">LeetCode — Search in Rotated Sorted Array</span>
+                  <a href="https://leetcode.com/problems/search-in-rotated-sorted-array/description/" target="_blank" rel="noopener">https://leetcode.com/problems/search-in-rotated-sorted-array/description/</a>
+                </div>
+                <div class="link-block">
+                  <span class="link-label">Related, already worked — Find Minimum in Rotated Sorted Array</span>
+                  <a href="#c37-10">Session 37: the pivot search on its own →</a>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary>Homework and next class <span class="badge">HOMEWORK</span></summary>
+            <div class="content" id="c38-11">
+              <div class="note">Two problem sets and one LeetCode problem. Step 2 is this whole session written by the course authors; read its theory before the practice list.</div>
+
+              <h3>Codeforces EDU — Binary Search, step 2</h3>
+              <p>Read the theory section of step 2 first, then attempt every problem in it. Every one is the check-function template: write <code>check</code>, decide whether the pattern is <code>F…FT…T</code> or <code>T…TF…F</code>, copy the matching loop.</p>
+              <div class="links">
+                <div class="link-block">
+                  <span class="link-label">Step 2 practice set — theory first, then all problems</span>
+                  <a href="https://codeforces.com/edu/course/2/lesson/6/2/practice" target="_blank" rel="noopener">https://codeforces.com/edu/course/2/lesson/6/2/practice</a>
+                </div>
+              </div>
+
+              <h3>Codeforces EDU — Binary Search, step 1</h3>
+              <p>Still open from the previous class: implement all four problems yourself rather than calling <code>lower_bound</code>. The hand-written first-true loop is the one this session's templates are built on.</p>
+              <div class="links">
+                <div class="link-block">
+                  <span class="link-label">Step 1 practice set</span>
+                  <a href="https://codeforces.com/edu/course/2/lesson/6/1/practice" target="_blank" rel="noopener">https://codeforces.com/edu/course/2/lesson/6/1/practice</a>
+                </div>
+              </div>
+
+              <h3>LeetCode — the rotated array search</h3>
+              <p>Worked out above; the writing is yours. Aim for one clean function with the pivot search and one <code>lower_bound</code>, no special cases.</p>
+              <div class="links">
+                <div class="link-block">
+                  <span class="link-label">Search in Rotated Sorted Array</span>
+                  <a href="https://leetcode.com/problems/search-in-rotated-sorted-array/description/" target="_blank" rel="noopener">https://leetcode.com/problems/search-in-rotated-sorted-array/description/</a>
+                </div>
+              </div>
+
+              <h3>Next class</h3>
+              <p>The course chain continues after this session, but Sessions 39–42 are not part of these notes yet. Until then, step 2 is the whole homework: the practice set is exactly the check-function drill from this class.</p>
             </div>
           </details>
         </div>
@@ -4367,7 +5958,7 @@ false → pink / high piece  → move right           (L = mid + 1)</div>
 
         <div class="notes">
         <details>
-          <summary>Number Theory basics</summary>
+          <summary>Number Theory basics<span class="summary-gist">Sieve once, then answer in O(1)</span></summary>
           <div class="content" id="c43-1">
             <div class="note">Number Theory studies integers and the relationships between them.</div>
 
@@ -4782,7 +6373,7 @@ for (int i = 2; i &lt;= n; i++) {
 
         <div class="notes">
           <details>
-            <summary>Prime factorization for many queries (SPF)</summary>
+            <summary>Prime factorization for many queries (SPF)<span class="summary-gist">Smallest prime factors carry the division work</span></summary>
             <div class="content" id="c44-1">
               <div class="note">Build one table before answering anything. After that, any number factors in <code>O(log n)</code>.</div>
 
@@ -5359,7 +6950,7 @@ int answer = gcd(st[j][L], st[j][R - (1 &lt;&lt; j) + 1]);</code></pre>
 
         <div class="notes">
           <details>
-            <summary>Iterating over multiples: can g be a subsequence GCD?</summary>
+            <summary>Iterating over multiples: can g be a subsequence GCD?<span class="summary-gist">Multiples, segments and modular arithmetic</span></summary>
             <div class="content" id="c45-1">
               <div class="note">To test whether <code>g</code> is the GCD of some subsequence, collect <em>all</em> array elements that are multiples of <code>g</code> and take their GCD.</div>
 
@@ -5837,7 +7428,11 @@ for (int i = 1; i &lt;= n; i++) {
     </main>
     </div>
 
-    <footer>Concept notes · Hardcoded locally · No uploads · Works offline</footer>
+    <footer>
+      <span>CP Notes</span>
+      <span>9 sessions · 108 notes</span>
+      <span>Single file · offline</span>
+    </footer>
   </div>
 </body>
 </html>
