@@ -5,149 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <title>Class Notes — Competitive Programming</title>
-  <style>
-
-    :root {
-      color-scheme: dark;
-      --background: #151614;
-      --surface: #1c1e1a;
-      --border: #34372f;
-      --text: #eeeee5;
-      --muted: #a4a89b;
-      --accent: #d2ef73;
-      --accent-soft: #242b1b;
-      --nav-h: 68px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-    body { margin: 0; background: var(--background); color: var(--text); font: 16px/1.8 'Segoe UI', Arial, sans-serif; }
-    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; overflow-wrap: anywhere; }
-    a:hover { color: #f0ffbd; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
-    ::selection { background: var(--accent); color: var(--background); }
-    .skip-link { position: fixed; top: -80px; left: 20px; z-index: 100; padding: 10px 18px; background: var(--accent); color: #151614; }
-    .skip-link:focus { top: 10px; }
-    .topbar { height: var(--nav-h); border-bottom: 1px solid var(--border); }
-    .topbar-inner { max-width: 1376px; height: 100%; margin: auto; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-size: 17px; font-weight: 750; letter-spacing: -.6px; }
-    .brand-mark { display: grid; place-items: center; width: 30px; height: 30px; background: var(--accent); color: var(--background); }
-    .offline { color: var(--muted); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
-    .page { max-width: 1376px; margin: auto; padding: 0 40px; }
-    .intro { padding: 60px 0 44px; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; border-bottom: 1px solid var(--border); }
-    .eyebrow { margin: 0 0 16px; color: var(--accent); font: 11px/1.5 Consolas, monospace; text-transform: uppercase; letter-spacing: .16em; }
-    h1 { margin: 0; font-size: clamp(44px, 6.8vw, 88px); line-height: .98; font-weight: 700; letter-spacing: -.065em; }
-    h1 span { color: var(--accent); }
-    .intro-meta { max-width: 240px; color: var(--muted); font-size: 14px; line-height: 1.65; }
-    .intro-meta p { margin: 0 0 16px; }
-    .intro-meta span { color: var(--text); font: 11px Consolas, monospace; text-transform: uppercase; letter-spacing: .07em; }
-    .layout { display: grid; grid-template-columns: 244px minmax(0, 780px); gap: clamp(40px, 6vw, 88px); align-items: start; padding-top: 44px; }
-    main { min-width: 0; }
-    .sidenav { position: sticky; top: 28px; max-height: calc(100dvh - 56px); overflow-y: auto; padding-right: 20px; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
-    .sidenav-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-bottom: 20px; }
-    .sidenav-title { color: var(--muted); font: 11px Consolas, monospace; text-transform: uppercase; letter-spacing: .14em; }
-    .sidenav-meta { color: var(--muted); font-size: 10px; }
-    .pills { display: none; }
-    .nav-group { border-top: 1px solid var(--border); }
-    .nav-group > summary { padding: 16px 0; font-size: 13px; line-height: 1.5; gap: 10px; }
-    .nav-num { display: block; color: var(--muted); margin-bottom: 4px; font: 10px Consolas, monospace; text-transform: uppercase; letter-spacing: .08em; }
-    .nav-dot { display: none; }
-    .nav-name { flex: 1; }
-    .nav-overview { font-size: 11px; }
-    .nav-body { padding: 0 0 16px; }
-    .nav-list { padding-left: 20px; margin: 12px 0 0; color: var(--muted); font-size: 11px; }
-    .nav-list li { padding-left: 3px; margin: 9px 0; }
-    .nav-list a { color: var(--muted); text-decoration: none; }
-    .nav-list a:hover { color: var(--accent); }
-    .nav-foot { border-top: 1px solid var(--border); padding-top: 20px; font-size: 11px; display: flex; justify-content: space-between; color: var(--muted); }
-    .session { margin-top: 84px; scroll-margin-top: 28px; }
-    .session--lead { margin-top: 0; }
-    .date { color: var(--accent); font: 11px/1.6 Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 14px; }
-    h2 { margin: 0; font-size: clamp(28px, 3.5vw, 42px); line-height: 1.12; letter-spacing: -.045em; font-weight: 650; text-wrap: balance; }
-    .subtitle { margin: 20px 0 30px; color: var(--muted); font-size: 15px; max-width: 68ch; line-height: 1.7; }
-    .notes { border-bottom: 1px solid var(--border); counter-reset: concept; }
-    .notes > details { border-top: 1px solid var(--border); counter-increment: concept; }
-    summary { display: flex; align-items: baseline; gap: 16px; list-style: none; cursor: pointer; font-weight: 600; }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: '+'; color: var(--muted); margin-left: auto; flex: none; font: 20px/1 Consolas, monospace; }
-    details[open] > summary::after { content: '−'; color: var(--accent); }
-    summary:hover { color: var(--accent); }
-    .notes > details > summary { padding: 23px 0; font-size: 16px; line-height: 1.5; }
-    .notes > details > summary::before { content: counter(concept, decimal-leading-zero); color: var(--muted); flex: 0 0 26px; font: 11px Consolas, monospace; }
-    .notes > details[open] > summary { color: var(--accent); }
-    .content { padding: 0 0 30px 42px; color: #c9ccbf; font-size: 16px; scroll-margin-top: 28px; overflow-wrap: anywhere; }
-    .content:target { border-left: 2px solid var(--accent); padding-left: 40px; }
-    h3 { color: var(--text); font-size: 18px; line-height: 1.4; letter-spacing: -.02em; margin: 30px 0 12px; }
-    p { margin: 0 0 16px; }
-    ul, ol { padding-left: 23px; margin: 12px 0 20px; }
-    li + li { margin-top: 8px; }
-    strong { color: var(--text); font-weight: 650; }
-    code { color: #e0e8c6; font: .86em/1.65 Consolas, 'Cascadia Mono', monospace; }
-    pre { overflow-x: auto; margin: 20px 0; padding: 22px; background: #0e100d; border: 1px solid #2b3025; border-radius: 4px; font-size: 14px; line-height: 1.75; tab-size: 4; }
-    pre code { font-size: inherit; }
-    .note { margin: 10px 0 24px; padding: 16px 20px; border-left: 2px solid var(--accent); background: var(--accent-soft); color: #e0e8cb; }
-    .example, .why { margin: 24px 0; padding: 0 0 0 20px; border-left: 1px solid #555c46; }
-    .example > strong, .why > strong { display: block; margin-bottom: 12px; color: var(--accent); font: 11px/1.6 Consolas, monospace; text-transform: uppercase; letter-spacing: .06em; }
-    .example p:last-child, .why p:last-child { margin-bottom: 0; }
-    .formula { overflow-x: auto; white-space: pre; padding: 16px 20px; margin: 16px 0; background: var(--surface); border-left: 2px solid #626c50; color: var(--text); font: 13px/1.75 Consolas, monospace; }
-    .table-wrap { overflow-x: auto; margin: 20px 0; border: 1px solid var(--border); }
-    table { border-collapse: collapse; width: 100%; min-width: 500px; font-size: 13px; line-height: 1.65; }
-    th, td { padding: 12px 16px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-    th { background: var(--surface); color: var(--text); font-weight: 600; }
-    tr:last-child td { border-bottom: none; }
-    .two-column { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    .links { margin: 22px 0; display: grid; gap: 14px; }
-    .link-block { padding: 12px 0; border-top: 1px solid var(--border); font-size: 14px; }
-    .link-label { display: block; color: var(--muted); font-size: 11px; margin-bottom: 4px; }
-    .homework-category { margin-top: 24px; color: var(--text); font-weight: 600; }
-    .badge { display: inline-block; border: 1px solid #65743f; padding: 3px 7px; margin-left: 8px; font-size: 9px; vertical-align: middle; letter-spacing: .04em; }
-    .handoff { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 24px; font-size: 14px; color: var(--muted); }
-    footer { margin-top: 80px; border-top: 1px solid var(--border); padding: 24px 0; color: var(--muted); font: 10px/1.8 Consolas, monospace; text-transform: uppercase; letter-spacing: .08em; }
-    @media (max-width: 900px) {
-      .page, .topbar-inner { padding-left: 24px; padding-right: 24px; }
-      .layout { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 24px; }
-      .sidenav { position: static; max-height: none; padding: 0; }
-      .sidenav-scroll, .nav-foot { display: none; }
-      .sidenav-head { padding-bottom: 12px; }
-      .pills { display: flex; flex-wrap: wrap; gap: 8px; }
-      .pill { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 5px 10px; border: 1px solid var(--border); color: var(--text); font: 12px Consolas, monospace; text-decoration: none; }
-      .pill:hover, .pill:focus-visible { background: var(--accent); color: var(--background); }
-      .intro { padding: 42px 0 32px; }
-      .intro-meta { max-width: 200px; font-size: 12px; }
-      .session { margin-top: 64px; }
-      .session--lead { margin-top: 0; }
-    }
-    @media (max-width: 580px) {
-      .page, .topbar-inner { padding-left: 20px; padding-right: 20px; }
-      .intro { grid-template-columns: 1fr; gap: 20px; }
-      .intro-meta { max-width: none; }
-      .intro-meta p { margin-bottom: 10px; }
-      .offline { font-size: 9px; letter-spacing: .02em; }
-      .content { padding-left: 0; font-size: 15px; }
-      .content:target { padding-left: 12px; }
-      .notes > details > summary { font-size: 15px; gap: 10px; }
-      .notes > details > summary::before { flex-basis: 21px; }
-      .two-column { grid-template-columns: 1fr; }
-      pre, .formula { padding: 14px; font-size: 12px; }
-      .note { padding: 14px 16px; }
-    }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    @media print {
-      :root { --background: white; --text: black; --muted: #444; --accent: #222; --border: #ccc; --surface: #eee; --accent-soft: #eee; color-scheme: light; }
-      .topbar, .sidenav, .skip-link { display: none; }
-      .page { padding: 0; }
-      .layout { display: block; }
-      .content, code, strong, .note, .formula { color: black; }
-      pre { background: #eee; white-space: pre-wrap; }
-      .intro { padding-top: 0; }
-    }
-  </style>
+  <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body id="top">
+<body id="top" class="page-cp">
   <a class="skip-link" href="#notes">Skip to notes</a>
   <header class="topbar">
-    <div class="topbar-inner"><a href="../" style="font-size:12px;text-decoration:none">All notebooks</a>
+    <div class="topbar-inner">
       <a class="brand" href="../" aria-label="All notebooks"><span class="brand-mark" aria-hidden="true">/</span><span>Class Notes</span></a>
-      <span class="offline">Your offline notebook</span>
+      <div class="topbar-links"><a class="find-link" href="../#topics">Topic index</a><a href="../">All notebooks</a><span class="offline">Offline notebook</span></div>
     </div>
   </header>
 
@@ -157,11 +22,12 @@
       <div class="intro-meta"><p>Ideas, worked examples, and the details that make them click.</p><span>20 sessions &nbsp; / &nbsp; 179 concepts</span></div>
     </div>
     <div class="layout">
-    <aside class="sidenav" aria-label="Session navigation">
+    <aside class="sidenav" id="sessions" aria-label="Session navigation">
       <div class="sidenav-head">
         <span class="sidenav-title">Sessions</span>
         <span class="sidenav-meta">20 · 179 notes</span>
       </div>
+      <p class="find-hint">Find a topic: press <kbd>Ctrl</kbd>+<kbd>F</kbd> and type its name — every concept is listed in this panel.</p>
       <nav class="pills" aria-label="Jump to a session">
         <a class="pill pill-24" href="#session-24" title="Sep 18, 2026 — Prefix Arrays &amp; Range Queries">24</a>
         <a class="pill pill-25" href="#session-25" title="Sep 19, 2026 — Prefix Arrays: Practice Session - 1">25</a>
@@ -6215,6 +6081,14 @@ ans += lenSum * (1LL &lt;&lt; b);</code></pre>
           </details>
         </div>
       </section>
+      <nav class="dock" aria-label="Jump to a session">
+        <span class="dock-label">Jump to</span>
+        <a class="dock-first" href="#session-24">S24 · Prefix</a>
+        <a href="#session-37">S37 · Binary Search</a>
+        <a href="#sessions">All 20 ↑</a>
+        <a href="../">All notebooks</a>
+        <span class="dock-hint">Ctrl+F to search</span>
+      </nav>
     </main>
     </div>
 

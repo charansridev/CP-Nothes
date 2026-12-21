@@ -3,15 +3,376 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
 <title>Charan's Notes — Study Library</title>
-<style>
-:root{color-scheme:dark;--bg:#0c1017;--surface:#141c27;--line:#2a3545;--text:#f0f3fa;--muted:#a7b4c8;--mint:#93edc9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 'Segoe UI',Arial,sans-serif}a{color:inherit}a:focus-visible{outline:3px solid var(--mint);outline-offset:6px}::selection{background:#3d6c60}main,header,footer{max-width:1200px;margin:auto;padding-left:32px;padding-right:32px}header{height:94px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{text-decoration:none;font-weight:750;letter-spacing:-.5px}.brand b{display:inline-grid;place-items:center;background:var(--mint);color:#0c1017;width:34px;height:34px;border-radius:10px;margin-right:12px}.meta,.eyebrow{font:11px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}.hero{padding:75px 0 50px;display:grid;grid-template-columns:1fr 230px;gap:45px;align-items:center}.eyebrow{color:var(--mint)}h1{font-size:clamp(48px,6.5vw,80px);line-height:1.06;letter-spacing:-.06em;margin:20px 0 24px}h1 span{color:var(--mint)}.intro{color:var(--muted);font-size:18px;max-width:570px}.visual{position:relative;height:210px;display:grid;place-items:center}.sheet{position:absolute;width:150px;height:185px;border:1px solid #46586d;border-radius:14px;background:#182433;transform:rotate(14deg);right:8px;top:5px}.sheet.second{transform:rotate(-9deg);right:40px;top:12px;background:#142921;border-color:#45685d}.sheet.front{transform:rotate(2deg);right:25px;top:22px;padding:24px;background:#1b2835}.sheet i{display:block;height:5px;border-radius:5px;background:#3b5267;margin:15px 0}.sheet i:first-of-type{width:60%;background:var(--mint)}.sheet b{font:24px Consolas,monospace;color:var(--mint)}.section-head{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:25px 0}h2{font-size:18px;letter-spacing:-.4px;margin:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.card{display:flex;flex-direction:column;min-height:410px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px;text-decoration:none;transition:transform .18s,border-color .18s;position:relative;overflow:hidden}.card:hover{transform:translateY(-4px);border-color:var(--accent)}.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent)}.cp{--accent:#c9e995}.ai{--accent:#aaa6ff}.card-top{display:flex;justify-content:space-between;align-items:center}.icon{font:24px Consolas,monospace;color:var(--accent);width:58px;height:58px;background:#22303b;border-radius:16px;display:grid;place-items:center}.status{font:10px Consolas,monospace;color:var(--accent);padding:6px 10px;border:1px solid #394758;border-radius:30px}.card h3{font-size:30px;line-height:1.15;letter-spacing:-1px;margin:27px 0 13px}.card p{color:var(--muted);font-size:15px;margin:0 0 22px;max-width:390px}.topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}.topics span{font-size:11px;padding:4px 9px;border:1px solid #344254;border-radius:6px;color:#c2cddd}.card-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px;margin-top:auto;font-size:13px}.card-bottom strong{color:var(--accent)}.arrow{font-size:22px;color:var(--accent)}.note{margin:35px 0 65px;border-left:2px solid #51677b;padding:0 0 0 18px;color:var(--muted);font-size:13px}.note strong{color:var(--text)}footer{padding-top:24px;padding-bottom:32px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-size:12px;color:var(--muted)}.skip{position:absolute;top:-100px;left:20px;padding:12px;background:var(--surface)}.skip:focus{top:15px;z-index:2}@media(max-width:700px){header,main,footer{padding-left:22px;padding-right:22px}header{height:78px}.hero{padding:48px 0 28px;grid-template-columns:1fr}.visual{display:none}.grid{grid-template-columns:1fr;gap:20px}.card{padding:25px;min-height:375px}.card h3{font-size:29px}.intro{font-size:16px}header .meta{font-size:9px;letter-spacing:.06em}.note{margin-bottom:40px}footer{flex-direction:column;gap:6px}.section-head .meta{font-size:9px}}@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
-</style></head>
-<body><a class="skip" href="#library">Skip to subjects</a>
-<header><a class="brand" href="./"><b>c.</b> Charan's notes</a><span class="meta">A personal study library</span></header>
-<main><section class="hero" aria-label="Welcome"><div><div class="eyebrow">One home. Everything you're learning.</div><h1>Pick a subject.<br><span>Connect the ideas.</span></h1><p class="intro">Your class notes, worked examples, and visual guides—all in one place. Choose a notebook and get back to learning.</p></div><div class="visual" aria-hidden="true"><div class="sheet"></div><div class="sheet second"></div><div class="sheet front"><b>&lt;/&gt;</b><i></i><i></i><i></i><i></i></div></div></section>
-<section id="library" aria-labelledby="library-title"><div class="section-head"><h2>Your notebooks</h2><span class="meta">02 subjects / ready to explore</span></div><div class="grid">
-<a class="card cp" href="cp/"><div class="card-top"><span class="icon" aria-hidden="true">{ }</span><span class="status">20 SESSIONS</span></div><h3>Competitive<br>Programming</h3><p>Build your problem-solving toolkit with explained concepts, worked examples, and class practice.</p><div class="topics"><span>Arrays &amp; maps</span><span>Two pointers</span><span>Binary search</span><span>Number theory</span><span>Combinatorics</span><span>Bit manipulation</span></div><div class="card-bottom"><strong>Open CP notes</strong><span class="arrow" aria-hidden="true">↗</span></div></a>
-<a class="card ai" href="genaiL3/"><div class="card-top"><span class="icon" aria-hidden="true">✳</span><span class="status">LEVEL 03</span></div><h3>Applied<br>Generative AI</h3><p>Understand how AI systems retrieve, reason, and act—with simple explanations and visual examples.</p><div class="topics"><span>Vector databases</span><span>Prompt chaining</span><span>Guardrails</span><span>Agents &amp; memory</span></div><div class="card-bottom"><strong>Open GenAI L3 notes</strong><span class="arrow" aria-hidden="true">↗</span></div></a>
-</div></section><div class="note"><strong>Made for focused study.</strong> Each notebook has its own topic navigation and expandable explanations. Use “All notebooks” to return here whenever you want to switch subjects.</div></main>
-<footer><span>Charan's learning library</span><span>Read. Understand. Revisit.</span></footer></body></html>
-
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="page-home"><a class="skip" href="#library">Skip to subjects</a>
+<header><a class="brand" href="./"><b>c.</b> Charan's notes</a><nav class="topnav" aria-label="Primary"><a href="#library">Notebooks</a><a href="#topics">All topics</a><a href="cp/">Competitive Programming</a><a href="genaiL3/">GenAI L3</a></nav></header>
+<main>
+<section class="hero" aria-label="Welcome">
+  <div class="hero-copy">
+    <div class="eyebrow">One home. Everything you're learning.</div>
+    <h1>Pick a subject.<br><span>Connect the ideas.</span></h1>
+    <p class="intro">Your class notes, worked examples, and visual guides—all in one place. Choose a notebook and get back to learning.</p>
+    <div class="hero-cta"><a class="primary" href="#library">Choose a notebook ↓</a><a href="#topics">Browse all 204 topics</a></div>
+    <div class="stats" aria-label="Library at a glance"><span><strong>2</strong> notebooks</span><span><strong>204</strong> topics</span><span><strong>20</strong> CP sessions</span><span><strong>4</strong> GenAI modules</span><span><strong>100%</strong> offline · no JS</span></div>
+  </div>
+  <div class="visual" aria-hidden="true"><div class="sheet"></div><div class="sheet second"></div><div class="sheet front"><b>&lt;/&gt;</b><i></i><i></i><i></i><i></i></div></div>
+</section>
+<section id="library" aria-labelledby="library-title">
+  <div class="section-head"><h2 id="library-title">Your notebooks</h2><span class="meta">02 subjects / ready to explore</span></div>
+  <div class="nb-list">
+    <a class="nb-row cp" href="cp/">
+      <span class="nb-num" aria-hidden="true">01</span>
+      <div class="nb-main">
+        <div class="nb-top"><span class="icon" aria-hidden="true">{ }</span><h3>Competitive Programming</h3><span class="status">20 SESSIONS</span></div>
+        <p>Build your problem-solving toolkit with explained concepts, worked examples, and class practice.</p>
+        <div class="topics"><span>Arrays &amp; maps</span><span>Two pointers</span><span>Binary search</span><span>Number theory</span><span>Combinatorics</span><span>Bit manipulation</span></div>
+      </div>
+      <span class="nb-side"><strong>Open CP notes</strong><span class="arrow" aria-hidden="true">↗</span></span>
+    </a>
+    <a class="nb-row ai" href="genaiL3/">
+      <span class="nb-num" aria-hidden="true">02</span>
+      <div class="nb-main">
+        <div class="nb-top"><span class="icon" aria-hidden="true">✳</span><h3>Applied Generative AI</h3><span class="status">LEVEL 03</span></div>
+        <p>Understand how AI systems retrieve, reason, and act—with simple explanations and visual examples.</p>
+        <div class="topics"><span>Vector databases</span><span>Prompt chaining</span><span>Guardrails</span><span>Agents &amp; memory</span></div>
+      </div>
+      <span class="nb-side"><strong>Open GenAI L3 notes</strong><span class="arrow" aria-hidden="true">↗</span></span>
+    </a>
+  </div>
+</section>
+<section id="topics" aria-labelledby="topics-title">
+    <div class="section-head"><h2 id="topics-title">Find a topic</h2><span class="meta">204 topics / deep-linked</span></div>
+    <details class="topic-index">
+      <summary><span>Browse every topic<small>Open a notebook section, then jump straight to a concept. Tip: press <kbd>Ctrl</kbd>+<kbd>F</kbd> (or <kbd>⌘</kbd>+<kbd>F</kbd>) and type to search this list.</small></span></summary>
+      <div class="topic-groups">
+        <details class="topic-group">
+          <summary><span>Session 24</span>Prefix Arrays &amp; Range Queries</summary>
+          <ol>
+            <li><a href="cp/#c24-1">Range queries: one array, many questions</a></li>
+            <li><a href="cp/#c24-2">CSES Static Range Sum Queries — the starting problem</a></li>
+            <li><a href="cp/#c24-3">The prefix idea: remove the smaller prefix's contribution</a></li>
+            <li><a href="cp/#c24-4">Building the prefix sum array (pre-processing)</a></li>
+            <li><a href="cp/#c24-5">Answering a sum query in O(1)</a></li>
+            <li><a href="cp/#c24-6">Range product: two things break the plain prefix</a></li>
+            <li><a href="cp/#c24-7">Range product: the zero-safe two-array fix</a></li>
+            <li><a href="cp/#c24-8">"Is zero present in this range?" as a query of its own</a></li>
+            <li><a href="cp/#c24-9">Range minimum and maximum: prefixes cannot work</a></li>
+            <li><a href="cp/#c24-10">Range GCD: the same failure</a></li>
+            <li><a href="cp/#c24-11">Range XOR: prefix arrays work because XOR cancels itself</a></li>
+            <li><a href="cp/#c24-12">Range AND and OR: one prefix frequency array per bit</a></li>
+            <li><a href="cp/#c24-13">Contests, platforms and the practice routine</a></li>
+            <li><a href="cp/#c24-14">Homework and next class</a></li>
+          </ol>
+        </details>
+        <details class="topic-group">
+          <summary><span>Session 25</span>Prefix Arrays: Practice Session - 1</summary>
+          <ol>
+            <li><a href="cp/#c25-1">Most frequent character in a range</a></li>
+            <li><a href="cp/#c25-2">One prefix frequency array per character: the 2D structure</a></li>
+            <li><a href="cp/#c25-3">Pre-processing: filling the whole table before any query</a></li>
+            <li><a href="cp/#c25-4">Two bugs from the live coding, and what they teach</a></li>
+            <li><a href="cp/#c25-5">Answering a query in 26 steps, and the complexity</a></li>
+            <li><a href="cp/#c25-6">Odd Queries (CF 1807D): replace a range, ask for parity</a></li>
+            <li><a href="cp/#c25-7">"Sum of n over all test cases": the constraint that makes the solution fit</a></li>
+            <li><a href="cp/#c25-8">Odd Queries: the updated-sum formula and the parity shortcut</a></li>
+            <li><a href="cp/#c25-9">Maximum Points from Cards (LC 1423): every split of k</a></li>
+            <li><a href="cp/#c25-10">The same problem in O(1) space: two pointers</a></li>
+            <li><a href="cp/#c25-11">Eating Queries (CF 1676E): take the biggest candies first</a></li>
+            <li><a href="cp/#c25-12">Eating Queries: prefix sums are sorted, so lower_bound answers each query</a></li>
+            <li><a href="cp/#c25-13">Homework, practice problems and next class</a></li>
+          </ol>
+        </details>
+        <details class="topic-group">
+          <summary><span>Session 30</span>Vectors Problems</summary>
+          <ol>
+            <li><a href="cp/#c30-1">Vectors problem sheet</a></li>
+            <li><a href="cp/#c30-2">Custom sort: your comparator, your order</a></li>
+            <li><a href="cp/#c30-3">Distinct characters in a range — now with updates</a></li>
+          </ol>
+        </details>
+        <details class="topic-group">
+          <summary><span>Session 31</span>Set &amp; Map</summary>
+          <ol>
+            <li><a href="cp/#c31-1">Set: distinct values, ordered, logarithmic</a></li>
+            <li><a href="cp/#c31-2">Map: frequencies and key-to-value problems</a></li>
+            <li><a href="cp/#c31-3">Subarrays with a map: prefix sums as keys</a></li>
+          </ol>
+        </details>
+        <details class="topic-group">
+          <summary><span>Session 33</span>Ordered Set</summary>
+          <ol>
+            <li><a href="cp/#c33-1">order_of_key and find_by_order</a></li>
+            <li><a href="cp/#c33-2">Setting it up</a></li>
+            <li><a href="cp/#c33-3">Practice problems</a></li>
+          </ol>
+        </details>
+        <details class="topic-group">
+          <summary><span>Session 35</span>Two Pointers &amp; Sliding Window</summary>
+          <ol>
+            <li><a href="cp/#c35-1">What two pointers actually are</a></li>
+            <li><a href="cp/#c35-2">The fixed-direction rule: why two pointers stays linear</a></li>
+            <li><a href="cp/#c35-3">The elementary question: what is the best subarray that ends at you?</a></li>
+            <li><a href="cp/#c35-4">Valid Palindrome: two pointers walking towards each other</a></li>
+            <li><a href="cp/#c35-5">Two Sum: all pairs, then a hashmap</a></li>
+            <li><a href="cp/#c35-6">Two Sum II: a sorted array buys O(1) space</a></li>
+            <li><a href="cp/#c35-7">Counting every pair with a given sum</a></li>
+            <li><a href="cp/#c35-8">Merging two sorted arrays in O(n + m)</a></li>
+            <li><a href="cp/#c35-9">Number of Smaller: one sweep replaces m binary searches</a></li>
+            <li><a href="cp/#c35-10">Number of Equal: count the runs, then multiply</a></li>
+            <li><a href="cp/#c35-11">Sliding window: Segment with Small Sum</a></li>
+            <li><a href="cp/#c35-12">Why the window needs non-negative values</a></li>
+            <li><a href="cp/#c35-13">Homework and next class</a></li>
+          </ol>
+        </details>
+        <details class="topic-group">
+          <summary><span>Session 36</span>Two Pointers: Problem Solving</summary>
+          <ol>
+            <li><a href="cp/#c36-1">Thinking out loud: the brute-force ladder</a></li>
+            <li><a href="cp/#c36-2">Segment with Big Sum: the shortest subarray with sum at least s</a></li>
+            <li><a href="cp/#c36-3">Counting instead of optimising: problems C and D</a></li>
+            <li><a href="cp/#c36-4">Negatives allowed: from a window to a prefix inequality</a></li>
+            <li><a href="cp/#c36-5">Making the prefix array sorted on purpose</a></li>
+            <li><a href="cp/#c36-6">Segments with Small Set: at most k unique elements</a></li>
+            <li><a href="cp/#c36-7">Set, multiset or frequency map: what the window must remember</a></li>
+            <li><a href="cp/#c36-8">Segments with Small Spread: max − min at most k</a></li>
+            <li><a href="cp/#c36-9">One framework, six problems</a></li>
+            <li><a href="cp/#c36-10">Homework, revision and next class</a></li>
+          </ol>
+        </details>
+        <details class="topic-group">
+          <summary><span>Session 37</span>Diving deep into Binary Search</summary>
+          <ol>
+            <li><a href="cp/#c37-1">Searching recap: linear vs binary</a></li>
+            <li><a href="cp/#c37-2">When to apply binary search</a></li>
+            <li><a href="cp/#c37-3">The mother problem: FFFFTTTT — find the first true</a></li>
+            <li><a href="cp/#c37-4">Lower bound and upper bound as first-true</a></li>
+            <li><a href="cp/#c37-5">Step 1 A: binary search over queries</a></li>
+            <li><a href="cp/#c37-6">Step 1 B and C: closest to the left, closest to the right</a></li>
+            <li><a href="cp/#c37-7">Step 1 D: fast search — counting values in a range</a></li>
+            <li><a href="cp/#c37-8">The dynamic follow-up: PBDS ordered_set of pairs</a></li>
+            <li><a href="cp/#c37-9">Single element in a sorted array</a></li>
+            <li><a href="cp/#c37-10">Find minimum in a rotated sorted array</a></li>
+            <li><a href="cp/#c37-11">Interview prep: LeetCode alongside Codeforces</a></li>
+            <li><a href="cp/#c37-12">Homework and next class</a></li>
+          </ol>
+        </details>
+        <details class="topic-group">
+          <summary><span>Session 38</span>Binary Search on Answer</summary>
+          <ol>
+            <li><a href="cp/#c38-1">The pattern: FFFFFFTTTTTT</a></li>
+            <li><a href="cp/#c38-2">KOKO Eating Bananas</a></li>
+            <li><a href="cp/#c38-3">Packing Rectangles HOMEWORK</a></li>
+            <li><a href="cp/#c38-4">MINIMAX: painter partition &amp; allocating pages</a></li>
+            <li><a href="cp/#c38-5">MAXMIN: Aggressive Cows</a></li>
+            <li><a href="cp/#c38-6">Homework: the binary search edu course</a></li>
+          </ol>
+        </details>
+        <details class="topic-group">
+          <summary><span>Session 43</span>Number Theory &amp; Sieve</summary>
+          <ol>
+            <li><a href="cp/#c43-1">Number Theory basics</a></li>
+            <li><a href="cp/#c43-2">Counting divisors</a></li>
+            <li><a href="cp/#c43-3">Counting divisors for 1 to N</a></li>
+            <li><a href="cp/#c43-4">Primality from divisor counts</a></li>
+            <li><a href="cp/#c43-5">How the Sieve of Eratosthenes works</a></li>
+            <li><a href="cp/#c43-6">Sieve time complexity</a></li>
+            <li><a href="cp/#c43-7">Prime factorization</a></li>
+            <li><a href="cp/#c43-8">Binary search</a></li>
+            <li><a href="cp/#c43-9">Array reduction condition</a></li>
+            <li><a href="cp/#c43-10">Homework problems</a></li>
+          </ol>
+        </details>
+        <details class="topic-group">
+          <summary><span>Session 44</span>SPF, Divisor Framework &amp; GCD</summary>
+          <ol>
+            <li><a href="cp/#c44-1">Prime factorization for many queries (SPF)</a></li>
+            <li><a href="cp/#c44-2">The prime-factorization framework</a></li>
+            <li><a href="cp/#c44-3">Counting divisors from prime factorization</a></li>
+            <li><a href="cp/#c44-4">Largest proper divisors from SPF</a></li>
+            <li><a href="cp/#c44-5">Codeforces 1916B — reconstruct x from its two largest divisors</a></li>
+            <li><a href="cp/#c44-6">GCD through prime factorization</a></li>
+            <li><a href="cp/#c44-7">Euclidean GCD algorithm</a></li>
+            <li><a href="cp/#c44-8">Why Euclid's algorithm is logarithmic</a></li>
+            <li><a href="cp/#c44-9">GCD of the whole array except a subarray</a></li>
+            <li><a href="cp/#c44-10">Why prefix arrays fail for range GCD</a></li>
+            <li><a href="cp/#c44-11">Range GCD with sparse tables and segment trees</a></li>
+            <li><a href="cp/#c44-12">Distinct subsequences GCDs</a></li>
+            <li><a href="cp/#c44-13">Homework and next class</a></li>
+          </ol>
+        </details>
+        <details class="topic-group">
+          <summary><span>Session 45</span>Subsequence GCDs, Segmented Sieve &amp; Modulo Arithmetic</summary>
+          <ol>
+            <li><a href="cp/#c45-1">Iterating over multiples: can g be a subsequence GCD?</a></li>
+            <li><a href="cp/#c45-2">LeetCode: number of different subsequences GCDs</a></li>
+            <li><a href="cp/#c45-3">Codeforces 1627D — the same problem in disguise</a></li>
+            <li><a href="cp/#c45-4">CSES 1081 — largest GCD of a pair</a></li>
+            <li><a href="cp/#c45-5">Why a plain sieve stops at 10^7</a></li>
+            <li><a href="cp/#c45-6">Segmented sieve — the idea</a></li>
+            <li><a href="cp/#c45-7">Segmented sieve — worked example [80, 100]</a></li>
+            <li><a href="cp/#c45-8">Segmented sieve — implementation and complexity</a></li>
+            <li><a href="cp/#c45-9">Why answers are printed modulo M</a></li>
+            <li><a href="cp/#c45-10">Rule of addition</a></li>
+            <li><a href="cp/#c45-11">Rule of multiplication and N! mod M</a></li>
+            <li><a href="cp/#c45-12">Homework and next class</a></li>
+          </ol>
+        </details>
+        <details class="topic-group">
+          <summary><span>Nov 23, 2026 · number not recorded</span>Nov 23, 2026 · number not recordedModulo Arithmetic</summary>
+          <ol>
+            <li><a href="cp/#cnov23-1">Why everything is printed modulo M</a></li>
+            <li><a href="cp/#cnov23-2">Addition, multiplication, subtraction rules</a></li>
+            <li><a href="cp/#cnov23-3">Division: the rule that needs an inverse</a></li>
+            <li><a href="cp/#cnov23-4">Why 10^9+7?</a></li>
+            <li><a href="cp/#cnov23-5">Fermat's little theorem: inverse in O(log M)</a></li>
+            <li><a href="cp/#cnov23-6">Binary exponentiation &amp; mod inverse templates</a></li>
+            <li><a href="cp/#cnov23-7">nCr modulo a prime, per query</a></li>
+            <li><a href="cp/#cnov23-8">Homework</a></li>
+          </ol>
+        </details>
+        <details class="topic-group">
+          <summary><span>Session 50</span>Binary Exponentiation &amp; Basics of Combinatorics</summary>
+          <ol>
+            <li><a href="cp/#c50-1">Geometric sum 1 + x + … + x^n with huge x, n</a></li>
+            <li><a href="cp/#c50-2">CSES 1095 — plain binary exponentiation</a></li>
+            <li><a href="cp/#c50-3">CSES 1712 — reducing the exponent with Fermat</a></li>
+            <li><a href="cp/#c50-9">CF 913A — m mod 2ⁿ when 2ⁿ is astronomically larger than m</a></li>
+            <li><a href="cp/#c50-4">n-th Fibonacci in O(log n): matrix exponentiation</a></li>
+            <li><a href="cp/#c50-10">Good strings: even positions, prime positions</a></li>
+            <li><a href="cp/#c50-5">Sum &amp; product rules: OR means +, AND means ×</a></li>
+            <li><a href="cp/#c50-6">Permutations: arrangements, with and without duplicates</a></li>
+            <li><a href="cp/#c50-7">Combinations: choose first, arrange later</a></li>
+            <li><a href="cp/#c50-8">Bijection rule: count the complement</a></li>
+          </ol>
+        </details>
+        <details class="topic-group">
+          <summary><span>Session 51</span>Counting in PnC</summary>
+          <ol>
+            <li><a href="cp/#c51-1">7-digit numbers: fill the constrained digit first</a></li>
+            <li><a href="cp/#c51-2">Tie &amp; gap: people in a row</a></li>
+            <li><a href="cp/#c51-3">Resources from class</a></li>
+          </ol>
+        </details>
+        <details class="topic-group">
+          <summary><span>Session 53</span>Stars and Bars</summary>
+          <ol>
+            <li><a href="cp/#c53-6">Contest warm-up: making a binary string alternating</a></li>
+            <li><a href="cp/#c53-7">Contest Problem D: valid ranges on a 2×n grid HOMEWORK</a></li>
+            <li><a href="cp/#c53-1">The basic problem: identical objects, distinct groups</a></li>
+            <li><a href="cp/#c53-2">Non-negative integer solutions: x₁ + … + xₘ = n</a></li>
+            <li><a href="cp/#c53-3">Positive solutions and lower bounds: shift, then count</a></li>
+            <li><a href="cp/#c53-4">Codeforces 57C: counting sorted arrays</a></li>
+            <li><a href="cp/#c53-5">Resource</a></li>
+          </ol>
+        </details>
+        <details class="topic-group">
+          <summary><span>Session 54</span>Inclusion-Exclusion Principle</summary>
+          <ol>
+            <li><a href="cp/#c54-1">Inclusion–exclusion: alternate the signs</a></li>
+            <li><a href="cp/#c54-2">Worked: strings where 4, 5, 6, 7 must all appear</a></li>
+            <li><a href="cp/#c54-3">Derangements: nobody keeps their hat</a></li>
+            <li><a href="cp/#c54-4">Upper bounds in stars and bars</a></li>
+            <li><a href="cp/#c54-5">Problem Z, now in O(1) HOMEWORK</a></li>
+            <li><a href="cp/#c54-6">Contribution technique: sum of all subarray sums</a></li>
+            <li><a href="cp/#c54-7">Inversions, and the sum of inversions over all subarrays</a></li>
+            <li><a href="cp/#c54-8">Sum of products of all subarrays HOMEWORK</a></li>
+          </ol>
+        </details>
+        <details class="topic-group">
+          <summary><span>Session 56</span>Contribution Technique Continued</summary>
+          <ol>
+            <li><a href="cp/#c56-7">Two forms of contribution: individual, and extending</a></li>
+            <li><a href="cp/#c56-1">Sum of products of all subarrays: the ending-at-i recurrence</a></li>
+            <li><a href="cp/#c56-2">The same flip for sum of subarray sums</a></li>
+            <li><a href="cp/#c56-3">Total Appeal of a String: duplicates handled by last occurrence</a></li>
+            <li><a href="cp/#c56-8">Total Appeal via individual contribution (leftmost occurrence)</a></li>
+            <li><a href="cp/#c56-4">Every element as a minimum: prev/next smaller + stacks</a></li>
+            <li><a href="cp/#c56-5">Sum of subarray minimums HOMEWORK</a></li>
+            <li><a href="cp/#c56-6">Homework: sum of AND / OR of all subarrays</a></li>
+          </ol>
+        </details>
+        <details class="topic-group">
+          <summary><span>Session 57</span>Bits Manipulation</summary>
+          <ol>
+            <li><a href="cp/#c57-1">Decimal ↔ binary, and how negatives are stored</a></li>
+            <li><a href="cp/#c57-2">LSB, MSB, and the two kinds of operators</a></li>
+            <li><a href="cp/#c57-3">OR, AND, XOR: accumulate, keep-common, cancel</a></li>
+            <li><a href="cp/#c57-13">Reading whole-array AND and OR</a></li>
+            <li><a href="cp/#c57-4">Shifts: multiply or divide by powers of two</a></li>
+            <li><a href="cp/#c57-5">Set, unset, toggle, check the i-th bit</a></li>
+            <li><a href="cp/#c57-6">Clear the last set bit: M &amp;= M − 1</a></li>
+            <li><a href="cp/#c57-7">Power of two check</a></li>
+            <li><a href="cp/#c57-8">Counting set bits: popcount</a></li>
+            <li><a href="cp/#c57-9">Lowest set bit: N &amp; (−N) and __builtin_ctz</a></li>
+            <li><a href="cp/#c57-14">Trailing zeros via LSB: an interviewed trick</a></li>
+            <li><a href="cp/#c57-10">CF 1513B: AND of a subarray lives at the extremes</a></li>
+            <li><a href="cp/#c57-11">Everything twice except one: XOR it all</a></li>
+            <li><a href="cp/#c57-12">Everything thrice except one HOMEWORK</a></li>
+          </ol>
+        </details>
+        <details class="topic-group">
+          <summary><span>Session 59</span>Range Queries with Bitwise Operators</summary>
+          <ol>
+            <li><a href="cp/#c59-1">Recap: range XOR / AND / OR, solved bit by bit</a></li>
+            <li><a href="cp/#c59-7">Why element contribution fails for bitwise operators</a></li>
+            <li><a href="cp/#c59-2">Sum of AND of all subarrays: per-bit runs</a></li>
+            <li><a href="cp/#c59-3">Sum of OR of all subarrays: per-bit complement</a></li>
+            <li><a href="cp/#c59-4">Sum of XOR of all subarrays: odd-parity subarrays</a></li>
+            <li><a href="cp/#c59-8">Contest extension: sum of XOR × length of subarray</a></li>
+            <li><a href="cp/#c59-5">Codeforces 1879D — sum of XOR function</a></li>
+            <li><a href="cp/#c59-9">mex &amp; XOR construction</a></li>
+            <li><a href="cp/#c59-6">Homework</a></li>
+          </ol>
+        </details>
+        <details class="topic-group">
+          <summary><span>01</span>Vector databases</summary>
+          <ol>
+            <li><a href="genaiL3/#v1">Choosing a store: start with the job, not the brand</a></li>
+            <li><a href="genaiL3/#v2">Indexes: recall, speed, and memory</a></li>
+            <li><a href="genaiL3/#v3">Distance metrics and normalisation, without the confusion</a></li>
+            <li><a href="genaiL3/#v4">Metadata filters: search inside the allowed set</a></li>
+            <li><a href="genaiL3/#v5">Collections, namespaces, tenants, and languages</a></li>
+            <li><a href="genaiL3/#v6">Stable IDs, upserts, deletes, and re-embedding</a></li>
+            <li><a href="genaiL3/#v7">Scaling, warm-up, and retrieval cost</a></li>
+          </ol>
+        </details>
+        <details class="topic-group">
+          <summary><span>02</span>Prompt chaining</summary>
+          <ol>
+            <li><a href="genaiL3/#c1">Break the task down and choose its shape</a></li>
+            <li><a href="genaiL3/#c2">Long documents: map-reduce versus refine</a></li>
+            <li><a href="genaiL3/#c3">Structured hand-offs: JSON is a contract</a></li>
+            <li><a href="genaiL3/#c4">Sampling controls, output limits, and stops</a></li>
+            <li><a href="genaiL3/#c5">Route by cost and place tools at the right step</a></li>
+            <li><a href="genaiL3/#c6">Partial failures, retries, checkpoints, and idempotency</a></li>
+            <li><a href="genaiL3/#c7">Context growth, caching, and tracing</a></li>
+          </ol>
+        </details>
+        <details class="topic-group">
+          <summary><span>03</span>Guardrails in production</summary>
+          <ol>
+            <li><a href="genaiL3/#g1">Input and output checks: protect both boundaries</a></li>
+            <li><a href="genaiL3/#g2">Grounding, citations, self-checks, and confidence</a></li>
+            <li><a href="genaiL3/#g3">Human review without an unmanageable queue</a></li>
+            <li><a href="genaiL3/#g4">Quotas, spend caps, abuse limits, and graceful degradation</a></li>
+            <li><a href="genaiL3/#g5">Monitor hit rates and learn from incidents</a></li>
+            <li><a href="genaiL3/#g6">Privacy, retention, logging, and audit decisions</a></li>
+          </ol>
+        </details>
+        <details class="topic-group">
+          <summary><span>04</span>Agents &amp; memory</summary>
+          <ol>
+            <li><a href="genaiL3/#a1">The agent loop, and when a chain is better</a></li>
+            <li><a href="genaiL3/#a2">Count steps, set limits, and end clearly</a></li>
+            <li><a href="genaiL3/#a3">Repeated tools and the four common failures</a></li>
+            <li><a href="genaiL3/#a4">Short-term memory: a small working desk</a></li>
+            <li><a href="genaiL3/#a5">Long-term memory: what to save and recall</a></li>
+          </ol>
+        </details>
+      </div>
+    </details>
+  </section>
+  <div class="note"><strong>Made for focused study.</strong> Each notebook has its own topic navigation and expandable explanations. Use “All notebooks” to return here whenever you want to switch subjects.</div></main>
+<footer><span>Charan's learning library</span><span>Read. Understand. Revisit.</span></footer>
+</body></html>
