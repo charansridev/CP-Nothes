@@ -5617,6 +5617,7 @@ auto C = [&amp;](int n, int r) -&gt; long long {
             <div class="content" id="c54-1">
               <div class="note">Ways with <em>no</em> restriction violated = total − (violating ≥1 restriction) + (violating ≥2) − (violating ≥3) + …, alternating because overlaps get subtracted too many times.</div>
               <p>With three restrictions R₁, R₂, R₃: start from everything, subtract each single violation, add back the pairwise overlaps (they were removed twice), subtract the triple overlap (it was added back too often), and so on. Each term chooses which restrictions are forced to fail — <code>C(r, k)</code> ways to pick k of them.</p>
+              <p>Why the signs must alternate exactly this way (the instructor's framing): take an object that fails <em>exactly k</em> restrictions. The "at least one failed" term subtracts it C(k,1) times, the next adds it back C(k,2) times, and so on. Its net coefficient is C(k,1) − C(k,2) + C(k,3) − … = 1 − (1−1)^k = 1 for every k ≥ 1 — removed exactly once, as desired — while valid objects (k = 0) are never touched. That is the whole proof in one line.</p>
               <div class="links">
                 <div class="link-block"><a href="https://cp-algorithms.com/combinatorics/inclusion-exclusion.html" target="_blank" rel="noopener">cp-algorithms — Inclusion-exclusion principle</a></div>
                 <div class="link-block"><a href="https://usaco.guide/CPH.pdf#page=223" target="_blank" rel="noopener">Competitive Programming Handbook, p. 223 (class resource)</a></div>
@@ -5627,8 +5628,10 @@ auto C = [&amp;](int n, int r) -&gt; long long {
           <details>
             <summary>Worked: strings where 4, 5, 6, 7 must all appear</summary>
             <div class="content" id="c54-2">
-              <div class="note">Length-8 strings over digits 1–7 (repetition allowed) in which each of 4, 5, 6, 7 appears at least once: inclusion–exclusion over the four "digit missing" restrictions.</div>
-              <p>Force k specific digits to be absent: each position then has 7−k choices, and there are <code>C(4, k)</code> ways to choose which digits.</p>
+              <div class="note">Form an 8-digit number from digits 3–9 (0, 1, 2 forbidden; repetition allowed) in which each of 4, 5, 6, 7 appears at least once. Direct counting overcounts; inclusion–exclusion over the four "digit missing" restrictions gets it right.</div>
+              <h3>Why the naive count fails</h3>
+              <p>The tempting approach: choose 4 of the 8 places for 4, 5, 6, 7 (in some order), fill the rest freely: C(8,4) × 4! × 7⁴ = 4,033,680. But a number containing two 4s is generated twice (either 4 can be "the designated 4"), a number with extra 5s likewise — every surplus repeat creates a new phantom construction. The correct answer is far smaller, and counting invalid numbers directly is no better: "valid = total − invalid" (bijection rule) still needs the size of a union of overlapping missing-digit sets. Inclusion–exclusion computes that union by alternating.</p>
+              <p>Force k specific digits to be absent: each position then has 7−k choices, and there are <code>C(4, k)</code> ways to choose which digits. (Every position has 7 choices to start with because the first digit also cannot be 0 — 0 is already excluded.)</p>
 <div class="formula">7⁸ − C(4,1)·6⁸ + C(4,2)·5⁸ − C(4,3)·4⁸ + C(4,4)·3⁸
 = 5764801 − 10077696 + 2345625 − 262144 + 6561 = 1,134,504</div>
               <p>Each sign flip repairs the previous over-subtraction — the middle terms move the count by millions, which is exactly why the principle is easy to misapply by one term.</p>
@@ -5649,6 +5652,11 @@ auto C = [&amp;](int n, int r) -&gt; long long {
             <div class="content" id="c54-4">
               <div class="note">x₁+…+xₘ = n with lower bounds is a shift (Session 53); with <em>upper</em> bounds xᵢ ≤ uᵢ it is inclusion–exclusion: count all non-negative solutions, then subtract those where some xᵢ ≥ uᵢ+1 (a shift again, per chosen subset).</div>
               <p>Forcing a subset S of variables to exceed their bounds: substitute yᵢ = xᵢ − (uᵢ+1) for i ∈ S and count the freed-up non-negative solutions. Signs alternate over |S|. This is the standard capstone combining Sessions 53 and 54.</p>
+              <div class="example">
+                <strong>Worked in class: x₁+…+x₆ = 20 with 0 ≤ xᵢ ≤ 8</strong>
+                <p>At most <em>two</em> variables can violate xᵢ ≤ 8: three violators would already sum to at least 3×9 = 27 &gt; 20. So only two inclusion–exclusion terms exist. Total without upper bounds: C(20+5, 5) = C(25,5) = 53,130. One violation (choose the variable, substitute xᵢ = yᵢ + 9, sum becomes 11): C(6,1) × C(16,5) = 6 × 4,368. Two violations (sum becomes 2): C(6,2) × C(7,5) = 15 × 21.</p>
+<div class="formula">53,130 − 6·4,368 + 15·21 = 53,130 − 26,208 + 315 = 27,237</div>
+              </div>
               <div class="links"><div class="link-block"><a href="https://cp-algorithms.com/combinatorics/inclusion-exclusion.html#number-of-upper-bound-integer-sums" target="_blank" rel="noopener">cp-algorithms — Number of upper-bound integer sums</a></div></div>
             </div>
           </details>
@@ -5671,6 +5679,7 @@ auto C = [&amp;](int n, int r) -&gt; long long {
                 <strong>[1, 3, 2]: contributions 3 + 12 + 6 = 21</strong>
                 <p>1 appears in 3 subarrays (×1 = 3); 3 in 2×2 = 4 (×3 = 12); 2 in 3×1 = 3 (×2 = 6). Direct enumeration: 1, 1+3, 1+3+2, 3, 3+2, 2 → 1+4+6+3+5+2 = 21 ✓. O(n) total.</p>
               </div>
+              <p><strong>Rows vs columns</strong> (the instructor's picture): lay all n(n+1)/2 subarrays out as rows — each row is a subarray, its row-sum is what brute force adds up one row at a time, O(n²) rows minimum whatever you do. Contribution thinking instead sums <em>column-wise</em>: fix one element (one column) and ask how much it adds across all rows — its value times its appearance count. Same total, O(n) work.</p>
               <p>This is the <em>individual item contribution</em> category: the asked quantity decomposes as a sum over items (or pairs, next dropdown), each item's term counted combinatorially instead of by enumeration.</p>
             </div>
           </details>
@@ -5681,9 +5690,9 @@ auto C = [&amp;](int n, int r) -&gt; long long {
               <div class="note">An inversion is a pair i &lt; j with a[i] &gt; a[j]; the count also equals the adjacent swaps needed to sort. For "sum of inversions over all subarrays", each inversion pair contributes 1 to every subarray containing both elements.</div>
               <div class="example">
                 <strong>[3, 1, 4, 2]: 3 inversions</strong>
-                <p>(3,1), (3,2), (4,2). Pair (3,1) at positions (0,1) lies in subarrays spanning both: left choices 1 (position 0), right choices 3 (positions 1,2,3) → 3 subarrays. Each of the O(n²) candidate pairs can be scored this way — that is the O(n²) baseline the class asked to beat.</p>
+                <p>(3,1), (3,2), (4,2). Pair (3,1) at positions (0,1) lies in subarrays spanning both: left choices 1 (position 0), right choices 3 (positions 1,2,3) → 3 subarrays. Likewise (3,2) at (0,3) gives 1×1 = 1 and (4,2) at (2,3) gives 3×1 = 3 — total <strong>7</strong>, matching direct enumeration (the whole array alone contributes 3). Each of the O(n²) candidate pairs can be scored this way — that is the O(n²) baseline the class asked to beat.</p>
               </div>
-              <p>Counting inversions of one array is the merge-sort / ordered-set staple; the subarray-sum version needs pair contributions aggregated faster than O(n²). <span class="badge">HOMEWORK — think</span> Can we do better than checking every pair?</p>
+              <p>Counting inversions of one array is the merge-sort / ordered-set staple (O(n log n) either way; brute force per subarray would be O(n³ log n) for the sum version). <span class="badge">HOMEWORK — think</span> The instructor's hint: combine merge sort with the pair-contribution idea — during merges you already enumerate inversion pairs efficiently; ask each such pair how many subarrays contain it ((i+1)(n−j)) instead of checking all O(n²) pairs. Can that beat O(n²)?</p>
             </div>
           </details>
 
