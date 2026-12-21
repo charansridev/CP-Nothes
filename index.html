@@ -154,13 +154,13 @@
   <div class="page">
     <div class="intro">
       <div><p class="eyebrow">Competitive programming / field notes</p><h1>Think it through<span>.</span></h1></div>
-      <div class="intro-meta"><p>Ideas, worked examples, and the details that make them click.</p><span>20 sessions &nbsp; / &nbsp; 177 concepts</span></div>
+      <div class="intro-meta"><p>Ideas, worked examples, and the details that make them click.</p><span>20 sessions &nbsp; / &nbsp; 179 concepts</span></div>
     </div>
     <div class="layout">
     <aside class="sidenav" aria-label="Session navigation">
       <div class="sidenav-head">
         <span class="sidenav-title">Sessions</span>
-        <span class="sidenav-meta">20 · 177 notes</span>
+        <span class="sidenav-meta">20 · 179 notes</span>
       </div>
       <nav class="pills" aria-label="Jump to a session">
         <a class="pill pill-24" href="#session-24" title="Sep 18, 2026 — Prefix Arrays &amp; Range Queries">24</a>
@@ -459,7 +459,9 @@
               <li><a href="#c50-1">Geometric sum 1 + x + … + x^n with huge x, n</a></li>
               <li><a href="#c50-2">CSES 1095 — plain binary exponentiation</a></li>
               <li><a href="#c50-3">CSES 1712 — reducing the exponent with Fermat</a></li>
+              <li><a href="#c50-9">CF 913A — m mod 2ⁿ when 2ⁿ is astronomically larger than m</a></li>
               <li><a href="#c50-4">n-th Fibonacci in O(log n): matrix exponentiation</a></li>
+              <li><a href="#c50-10">Good strings: even positions, prime positions</a></li>
               <li><a href="#c50-5">Sum &amp; product rules: OR means +, AND means ×</a></li>
               <li><a href="#c50-6">Permutations: arrangements, with and without duplicates</a></li>
               <li><a href="#c50-7">Combinations: choose first, arrange later</a></li>
@@ -584,7 +586,7 @@
         </details>
       </div>
       <div class="nav-foot">
-        <span>177 concepts</span>
+        <span>179 concepts</span>
         <a href="#top">Back to top ↑</a>
       </div>
     </aside>
@@ -5387,6 +5389,7 @@ auto C = [&amp;](int n, int r) -&gt; long long {
             <div class="content" id="c50-1">
               <div class="note">With x, n up to 10^9, loop the terms and you die; use the GP closed form and evaluate the division with a modular inverse.</div>
 <div class="formula">S = (x^(n+1) − 1) / (x − 1)          (x ≠ 1)</div>
+              <p>Derivation (as taught): write S = 1 + x + … + xⁿ, multiply by x to get xS = x + … + xⁿ⁺¹, and subtract — everything cancels except 1 − xⁿ⁺¹, giving S(1 − x) = 1 − xⁿ⁺¹. Rearranged, the formula above (valid only when x ≠ 1, since we divided by x − 1).</p>
               <p>That is the whole trick: the numerator is one binary exponentiation, the division is one inverse (Fermat, prime modulus) — both from the Nov 23 session. Edge case x ≡ 1 (mod M): the form breaks (division by zero), and S is just n+1. <span class="badge">Edge case</span></p>
             </div>
           </details>
@@ -5404,7 +5407,20 @@ auto C = [&amp;](int n, int r) -&gt; long long {
             <div class="content" id="c50-3">
               <div class="note">Fermat: <code>a^(p−1) ≡ 1 (mod p)</code>, so <code>a^b ≡ a^(b mod (p−1)) (mod p)</code> — exponents of size 10^18 collapse to under 10^9 before you even start.</div>
               <p>Why it works: write <code>b = q(p−1) + r</code>; then <code>a^b = (a^(p−1))^q × a^r ≡ 1^q × a^r = a^r</code>. The reduction needs a mod-M inverse to exist, i.e. p ∤ a; when p ∣ a both sides are 0 anyway for b ≥ 1. <span class="badge">Clarification</span></p>
+              <div class="why">
+                <strong>Warning from class: you cannot reduce the exponent mod p itself</strong>
+                <p>2⁵ mod 5 = 32 mod 5 = 2, but 2^(5 mod 5) = 2⁰ = 1 — not congruent. Exponents reduce mod (p−1) only (Fermat), never mod p. For a^(b^c) mod p (CSES 1712's tower), the recipe is exactly two binary exponentiations: compute b^c mod (p−1), then a to that power mod p.</p>
+              </div>
               <div class="links"><div class="link-block"><a href="https://cses.fi/problemset/task/1712/" target="_blank" rel="noopener">CSES 1712</a></div></div>
+            </div>
+          </details>
+
+          <details>
+            <summary>CF 913A — m mod 2ⁿ when 2ⁿ is astronomically larger than m</summary>
+            <div class="content" id="c50-9">
+              <div class="note">Compute <code>m mod 2^n</code> with m, n up to 10⁸. You cannot compute 2ⁿ — but you only need to know whether it exceeds m, which takes at most ~30 doublings.</div>
+              <p>If 2ⁿ &gt; m, the answer is simply m (a mod b = a when a &lt; b — e.g. 20 mod 2¹⁰ = 20). Detect that case without computing 2ⁿ: keep doubling 2, 4, 8, … until the value passes m; if it does so within n doublings, answer m. Since m ≤ 10⁸ &lt; 2²⁷, this check never needs more than 27 multiplications. In the other branch 2ⁿ ≤ m &lt; 10⁸, so n is small (≤ 26) and 2ⁿ fits easily — compute it directly and take m % 2ⁿ (e.g. 100 mod 32 = 4).</p>
+              <div class="links"><div class="link-block"><a href="https://codeforces.com/problemset/problem/913/A" target="_blank" rel="noopener">Codeforces 913A (Nov 23 homework, discussed here)</a></div></div>
             </div>
           </details>
 
@@ -5416,6 +5432,17 @@ auto C = [&amp;](int n, int r) -&gt; long long {
 [  F(n)  ]  = [ 1 0 ]    [ F(0) ]        with F(0)=0, F(1)=1</div>
               <p>Binary exponentiation does not care that the "multiplication" is matrix multiplication — associativity is all it needs. Each squaring is 8 multiplications mod M; log n squarings total. Same trick runs any fixed-order linear recurrence.</p>
               <div class="links"><div class="link-block"><a href="https://codeforces.com/blog/entry/90559" target="_blank" rel="noopener">Codeforces blog 90559 — Fibonacci in O(log n)</a></div></div>
+            </div>
+          </details>
+
+          <details>
+            <summary>Good strings: even positions, prime positions</summary>
+            <div class="content" id="c50-10">
+              <div class="note">Count length-n digit strings (leading zeros allowed, repetition allowed) where even indices (0-based) hold even digits and odd indices hold prime digits. Positions are independent — multiply, don't choose.</div>
+              <p>Even indices have 5 options each ({0,2,4,6,8}); odd indices have 4 ({2,3,5,7}). For n = 5 there are three even and two odd indices: 5³ × 4² = <strong>2000</strong>. The class quiz's wrong answers (60, 720) came from reaching for combinations/permutations — nothing is being chosen without repetition or arranged as a set; every position is filled independently, so the multiplication rule applies position by position.</p>
+<div class="formula">answer(n) = 5^⌈n/2⌉ × 4^⌊n/2⌋  (mod 1e9+7)   — two binary exponentiations</div>
+              <p>This is the Nov 23 homework problem "Count Good Numbers" in disguise — the instructor's point: the modular arithmetic is the easy half; deriving the counting formula is the actual problem.</p>
+              <div class="links"><div class="link-block"><a href="https://leetcode.com/problems/count-good-numbers/description/" target="_blank" rel="noopener">LeetCode — Count Good Numbers</a></div></div>
             </div>
           </details>
 
@@ -5467,6 +5494,7 @@ auto C = [&amp;](int n, int r) -&gt; long long {
                 <strong>8 distinct books, A and B with at least 2 books between</strong>
                 <p>Total 8! = 40320. Together: treat AB as one block, 2! × 7! = 2×5040 = 10080. Exactly one book between: choose the middle book (6 ways), arrange [block, middle, 5 others] with block internal order 2: 6 × 2 × 6! = 8640. Answer: 40320 − 10080 − 8640 = <strong>21600</strong>.</p>
               </div>
+              <div class="handoff">Announced for the next class: stage-two PnC problem-solving, then the bits-manipulation unit; recursion (after bits) was stressed as foundational for backtracking, graphs, DP and segment trees. The five Nov-23 homework problems (1095, LASTDIG, Count Good Numbers, 913A, 1712) were discussed through this session — LASTDIG being simply "last digit = value mod 10" via binary exponentiation.</div>
             </div>
           </details>
         </div>
