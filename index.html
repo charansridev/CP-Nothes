@@ -154,13 +154,13 @@
   <div class="page">
     <div class="intro">
       <div><p class="eyebrow">Competitive programming / field notes</p><h1>Think it through<span>.</span></h1></div>
-      <div class="intro-meta"><p>Ideas, worked examples, and the details that make them click.</p><span>20 sessions &nbsp; / &nbsp; 171 concepts</span></div>
+      <div class="intro-meta"><p>Ideas, worked examples, and the details that make them click.</p><span>20 sessions &nbsp; / &nbsp; 173 concepts</span></div>
     </div>
     <div class="layout">
     <aside class="sidenav" aria-label="Session navigation">
       <div class="sidenav-head">
         <span class="sidenav-title">Sessions</span>
-        <span class="sidenav-meta">20 · 171 notes</span>
+        <span class="sidenav-meta">20 · 173 notes</span>
       </div>
       <nav class="pills" aria-label="Jump to a session">
         <a class="pill pill-24" href="#session-24" title="Sep 18, 2026 — Prefix Arrays &amp; Range Queries">24</a>
@@ -544,12 +544,14 @@
               <li><a href="#c57-1">Decimal ↔ binary, and how negatives are stored</a></li>
               <li><a href="#c57-2">LSB, MSB, and the two kinds of operators</a></li>
               <li><a href="#c57-3">OR, AND, XOR: accumulate, keep-common, cancel</a></li>
+              <li><a href="#c57-13">Reading whole-array AND and OR</a></li>
               <li><a href="#c57-4">Shifts: multiply or divide by powers of two</a></li>
               <li><a href="#c57-5">Set, unset, toggle, check the i-th bit</a></li>
               <li><a href="#c57-6">Clear the last set bit: M &amp;= M − 1</a></li>
               <li><a href="#c57-7">Power of two check</a></li>
               <li><a href="#c57-8">Counting set bits: popcount</a></li>
               <li><a href="#c57-9">Lowest set bit: N &amp; (−N) and __builtin_ctz</a></li>
+              <li><a href="#c57-14">Trailing zeros via LSB: an interviewed trick</a></li>
               <li><a href="#c57-10">CF 1513B: AND of a subarray lives at the extremes</a></li>
               <li><a href="#c57-11">Everything twice except one: XOR it all</a></li>
               <li><a href="#c57-12">Everything thrice except one HOMEWORK</a></li>
@@ -578,7 +580,7 @@
         </details>
       </div>
       <div class="nav-foot">
-        <span>171 concepts</span>
+        <span>173 concepts</span>
         <a href="#top">Back to top ↑</a>
       </div>
     </aside>
@@ -5777,14 +5779,16 @@ for (long long x : a) {
             <summary>Decimal ↔ binary, and how negatives are stored</summary>
             <div class="content" id="c57-1">
               <div class="note">Binary is base-2 place value (13 = 1101). Negative numbers are stored in two's complement: <code>−x = ~x + 1</code>, so subtraction becomes addition and overflow wraps consistently.</div>
-              <p>Decimal → binary by repeated halving (remainders read bottom-up); binary → decimal by summing place values 1, 2, 4, 8, …. Two's complement (8-bit): 5 = 00000101, so −5 = ~5+1 = 11111011 = −5. This representation is why <code>N &amp; (−N)</code> isolates the lowest set bit (dropdown 10) and why signed overflow is defined.</p>
+              <p>Decimal → binary is the same trick as digit extraction, with base 2 instead of 10: to pull decimal digits you take <code>% 10</code> then <code>/= 10</code>; to build binary you take <code>% 2</code> then <code>/= 2</code> and read the remainders bottom-up. E.g. 11 → remainders 1, 1, 0, 1 → <code>1011</code>. Binary → decimal is summing place values: bit i contributes <code>2^i</code> if set.</p>
+              <p>Two's complement (8-bit): 5 = 00000101, so −5 = ~5+1 = 11111011. In 32 bits −5 is twenty-nine 1s followed by 11011 — <em>not</em> "sign bit 1, then 101": sign-magnitude is not how negatives are stored. This representation is why <code>N &amp; (−N)</code> isolates the lowest set bit (c57-9) and why signed overflow is defined. <span class="badge">HOMEWORK — why?</span> The instructor explicitly left this open: why two's complement rather than a simple sign bit? (Standard answer: addition/subtraction need no special cases, and zero has one representation. <span class="badge">Clarification</span>)</p>
             </div>
           </details>
 
           <details>
             <summary>LSB, MSB, and the two kinds of operators</summary>
             <div class="content" id="c57-2">
-              <div class="note">LSB = least significant (rightmost, rightmost = 2⁰) bit; MSB = most significant (leftmost used) bit. Decimal operators (+ − × ÷) act on whole numbers; bitwise operators (OR, AND, XOR, shifts, NOT) act bit by bit — to manipulate bits, you use the bitwise ones.</div>
+              <div class="note">In this class, <strong>MSB</strong> = most significant bit = the <em>highest set bit</em>, and <strong>LSB</strong> = least significant bit = the <em>lowest set bit</em> (not always bit 0). Bit 0 is simply the rightmost bit, worth 2⁰.</div>
+              <p>Decimal operators (+ − × ÷ %) act on whole numbers digit by digit; to manipulate <em>bits</em> you need the bitwise ones: OR, AND, XOR (binary operators, two inputs), NOT (unary, one input), and the shifts. Every bitwise operator works bit by bit — column i of the inputs decides column i of the output, never interacting with neighbouring columns. That independence is the session's core framework: <strong>think bit by bit</strong>.</p>
             </div>
           </details>
 
@@ -5796,6 +5800,22 @@ for (long long x : a) {
 A &amp; B &amp; C &amp; D         → bit set only if all set (AND keeps common)
 A ^ A = 0               → pairs cancel themselves (XOR)</div>
               <p>Those three sentences are the entire intuition the later sessions use: OR over a subarray can only gain bits as the subarray grows; AND can only lose them; XOR of an element with itself vanishes, which is why "everything appears twice except one" collapses to that one element (dropdown 12).</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Reading whole-array AND and OR</summary>
+            <div class="content" id="c57-13">
+              <div class="note">From the AND/OR of the whole array you can read off two facts per bit — and nothing else: bit set in AND ⇒ set in <em>every</em> element; bit unset in OR ⇒ unset in <em>every</em> element.</div>
+              <div class="example">
+                <strong>Array [12, 10, 14]: OR = 14 (1110), AND = 8 (1000)</strong>
+                <ul>
+                  <li>Bit 3 (value 8) is set in AND ⇒ every element has it: 12, 10, 14 all do ✓.</li>
+                  <li>Bit 0 is unset in OR ⇒ no element has it: all three are even ✓.</li>
+                  <li>Bit 1 (value 2): unset in AND but set in OR ⇒ some have it, some don't (10 and 14 do, 12 doesn't) — nothing more can be concluded.</li>
+                </ul>
+              </div>
+              <p>The rule to remember: <strong>AND = 1 ⇒ all ones; OR = 0 ⇒ all zeros</strong>. The other two cases (AND = 0, OR = 1) only say the bit is mixed. This reading is exactly what makes CF 1513B's extremes argument work (c57-10): the whole-array AND's bits are present in every element.</p>
             </div>
           </details>
 
@@ -5820,6 +5840,7 @@ M ^=  (1 &lt;&lt; i);          // toggle
 if (M &amp; (1 &lt;&lt; i)) { /* i-th bit is set */ }
 if (M &amp; 1) { /* M is odd */ }   // LSB = bit 0</code></pre>
               <p>Why these work: OR with 1 forces that bit to 1 and leaves others; AND with the complement mask (~) zeroes exactly that bit (all other mask bits are 1, passing values through); XOR flips exactly one bit. The odd test is the i=0 case — odd numbers end in 1 in binary.</p>
+              <p>The odd test also answers your parity question from class: <code>M &amp; 1</code> checks the LSB directly, so it gives the correct parity even for negative M (two's complement keeps odd negatives ending in 1), unlike <code>M % 2</code> in C++ which returns −1 for negative odd numbers. <span class="badge">Clarification</span></p>
             </div>
           </details>
 
@@ -5829,8 +5850,10 @@ if (M &amp; 1) { /* M is odd */ }   // LSB = bit 0</code></pre>
               <div class="note">Subtracting 1 flips the lowest set bit to 0 and all lower bits to 1; AND-ing with M keeps everything above, so the lowest set bit is cleared and nothing else changes.</div>
               <div class="example">
                 <strong>M = 12 (1100)</strong>
-                <p>M − 1 = 11 (1011); 12 &amp; 11 = 8 (1000) — the lowest set bit (the 4) is gone, the 8 remains. Brute-force alternatives (clearing bits one by one) were discussed first; this is O(1).</p>
+                <p>M − 1 = 11 (1011); 12 &amp; 11 = 8 (1000) — the lowest set bit (the 4) is gone, the 8 remains.</p>
               </div>
+              <h3>The brute force it replaces</h3>
+              <p>Class first built the slow way: scan bits from 0 upward, test each with the i-th-bit check, stop at the first set bit, then unset it. For M = 100 (1100100) the lowest set bit is the 4, and unsetting it gives 96. Correct, but a loop — <code>M &amp;= M − 1</code> does the same in O(1), because subtracting 1 borrows exactly through the trailing zeros up to that lowest set bit.</p>
             </div>
           </details>
 
@@ -5851,7 +5874,7 @@ if (M &amp; 1) { /* M is odd */ }   // LSB = bit 0</code></pre>
 <pre><code>int cnt = 0;
 for (int t = n; t; t &amp;= t - 1) cnt++;   // clear-lowest-bit loop (dropdown 6)
 int fast = __builtin_popcount(n);        // same answer, one call</code></pre>
-              <p>The clear-lowest-bit loop runs once per set bit — usually far fewer iterations than the 32-iteration bit test.</p>
+              <p>The clear-lowest-bit loop runs once per set bit — usually far fewer iterations than the 32-iteration bit test. The built-ins are GCC compiler-level functions that lower to a hardware instruction, so they run in effectively one operation — worth stating in an interview ("compiler built-in, hardware-backed") rather than only code-wise. <span class="badge">as told in class</span></p>
             </div>
           </details>
 
@@ -5861,16 +5884,32 @@ int fast = __builtin_popcount(n);        // same answer, one call</code></pre>
               <div class="note"><code>N &amp; (−N)</code> isolates the lowest set bit (two's complement makes −N share exactly that bit and above-flipped zeros below it). <code>__builtin_ctz(n)</code> instead counts trailing zeros — the bit's index.</div>
               <div class="example">
                 <strong>N = 12 (1100)</strong>
-                <p>−12 in two's complement ends …0100; 12 &amp; (−12) = 0100 = 4 — the lowest set bit ✓. <code>__builtin_ctz(12) = 2</code> (that bit is bit 2).</p>
+                <p>−12 in two's complement ends …0100; 12 &amp; (−12) = 0100 = 4 — the lowest set bit ✓. <code>__builtin_ctz(12) = 2</code> (that bit is bit 2). The instructor's memory trick: going right-to-left, −N is identical to N up to and including the lowest set bit, and inverted everywhere above it — so AND-ing cancels everything above and keeps exactly that bit.</p>
               </div>
+            </div>
+          </details>
+
+          <details>
+            <summary>Trailing zeros via LSB: an interviewed trick</summary>
+            <div class="content" id="c57-14">
+              <div class="note">The exponent of 2 dividing x (its trailing zero count) is determined by its lowest set bit: <code>x &amp; (−x)</code> gives 2^tz directly. To find the minimum trailing zeros in an array, compare LSBs — O(n), no repeated halving.</div>
+              <div class="example">
+                <strong>Array [8, 12, 40] (sheet problem, as discussed)</strong>
+                <p>8 = 1000 → tz 3, LSB 8. 12 = 1100 → tz 2, LSB 4. 40 = 101000 → tz 3, LSB 8. Minimum LSB is 4, so the answer is log₂4 = <strong>2</strong> trailing zeros — the count for 12, the minimum.</p>
+              </div>
+              <p>Brute force divides every element by 2 until odd: O(n log A). With LSBs you pay one fast bit operation per element and only ever "divide" the single winner (or take its ctz): O(n). The class flagged this as the kind of hidden bit-trick interview problems use to separate O(n log A) from O(n) — and noted <code>__builtin_ctz</code> gives the trailing-zero count directly.</p>
             </div>
           </details>
 
           <details>
             <summary>CF 1513B: AND of a subarray lives at the extremes</summary>
             <div class="content" id="c57-10">
-              <div class="note">For the minimum-AND subarray problem, the answer subarray must sit at the array's extremes — giving <code>C(freq, 2) × 2 × (n−2)!</code>, where freq counts elements equal to the AND of the whole array.</div>
-              <p>AND over a subarray can only lose bits as it grows, and the smallest achievable AND is the AND of everything. Any subarray achieving it must contain a "good" element (equal to the total AND) at an extreme position — only such subarrays can be minimal — so: choose the unordered pair of extreme slots from the freq good elements, order them at the two ends (×2, or they're both counted), and permute the middle n−2 elements freely: (n−2)!.</p>
+              <div class="note">Count index-permutations making <em>every</em> split's prefix-AND equal its suffix-AND. The whole-array AND, call it A, must sit at both extremes — and that alone is sufficient: <code>C(freq, 2) × 2 × (n−2)!</code> arrangements, where freq counts elements equal to A.</div>
+              <h3>Good sequences and the extremes observation</h3>
+              <p>A sequence is <em>good</em> if for every split i, AND of the prefix equals AND of the suffix. Take the last split's equations together: whole-array AND = A equals a₀ (first element, from split after position 0 — the suffix AND collapses using the other splits) and likewise equals aₙ₋₁. So a valid sequence must have A-value at both extremes.</p>
+              <p>It is also sufficient, and c57-13 is why: AND = A means every element already has all of A's bits set. Put A at both ends and every prefix (starts with A) and every suffix (ends with A) ANDs to exactly A, whatever the middle order — e.g. total AND 10 (1010) with middle values 14 (1110), 11 (1011), 15 (1111): every split still gives 10.</p>
+              <h3>Counting</h3>
+              <p>Let freq = occurrences of A in the array. If freq &lt; 2, answer 0. Otherwise: choose the two extreme elements C(freq, 2), order them (×2), permute the remaining n−2 freely ((n−2)!), all modulo 10⁹+7. These are permutations of <em>indices</em> (n! total, duplicates counted separately) — e.g. [1, 1, 1] gives C(3,2)×2×1! = 6 = 3!, since every index order produces the same good sequence.</p>
               <div class="links"><div class="link-block"><a href="https://codeforces.com/problemset/problem/1513/B" target="_blank" rel="noopener">Codeforces 1513B</a></div></div>
             </div>
           </details>
@@ -5878,7 +5917,11 @@ int fast = __builtin_popcount(n);        // same answer, one call</code></pre>
           <details>
             <summary>Everything twice except one: XOR it all</summary>
             <div class="content" id="c57-11">
-              <div class="note">XOR the whole array: pairs cancel (<code>x ^ x = 0</code>), leaving the unique element.</div>
+              <div class="note">XOR the whole array: pairs cancel (<code>x ^ x = 0</code>), leaving the unique element — O(n) time, O(1) space, the interview answer to "your array has every number twice except one; find it".</div>
+              <div class="example">
+                <strong>[4, 4, 5, 5, 3, 3, 7] → 7</strong>
+                <p>4^4 cancels, 5^5 cancels, 3^3 cancels; only 7 remains. Brute force (frequency map) works but costs O(n) space — the XOR is the point of the exercise.</p>
+              </div>
 <pre><code>int ans = 0;
 for (int x : a) ans ^= x;   // pairs vanish; the single one remains</code></pre>
             </div>
@@ -5889,6 +5932,7 @@ for (int x : a) ans ^= x;   // pairs vanish; the single one remains</code></pre>
             <div class="content" id="c57-12">
               <div class="note">XOR no longer cancels (x^x^x = x). Think per bit: count set bits modulo 3 — the unique element's bits are exactly those with count ≡ 1 (mod 3). <span class="badge">Clarification — the bit-counting approach</span></div>
               <p>This is the first real use of the session's main thinking process: <strong>bit by bit</strong>. Problems that resist whole-number tricks usually surrender when each bit is treated as an independent yes/no question.</p>
+              <div class="handoff">Set as homework till the next class (O(1) space required; plain XOR provably fails — it leaves the XOR of all distinct values). Instructor's plan stated at the end: tougher bit-manipulation concepts and problem frameworks in the next sessions, more Codeforces homework on the doc, and a contest the next day.</div>
             </div>
           </details>
         </div>
