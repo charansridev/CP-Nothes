@@ -154,13 +154,13 @@
   <div class="page">
     <div class="intro">
       <div><p class="eyebrow">Competitive programming / field notes</p><h1>Think it through<span>.</span></h1></div>
-      <div class="intro-meta"><p>Ideas, worked examples, and the details that make them click.</p><span>20 sessions &nbsp; / &nbsp; 168 concepts</span></div>
+      <div class="intro-meta"><p>Ideas, worked examples, and the details that make them click.</p><span>20 sessions &nbsp; / &nbsp; 171 concepts</span></div>
     </div>
     <div class="layout">
     <aside class="sidenav" aria-label="Session navigation">
       <div class="sidenav-head">
         <span class="sidenav-title">Sessions</span>
-        <span class="sidenav-meta">20 · 168 notes</span>
+        <span class="sidenav-meta">20 · 171 notes</span>
       </div>
       <nav class="pills" aria-label="Jump to a session">
         <a class="pill pill-24" href="#session-24" title="Sep 18, 2026 — Prefix Arrays &amp; Range Queries">24</a>
@@ -565,17 +565,20 @@
             <a class="nav-overview" href="#session-59">Dec 16, 2026 · overview</a>
             <ol class="nav-list">
               <li><a href="#c59-1">Recap: range XOR / AND / OR, solved bit by bit</a></li>
+              <li><a href="#c59-7">Why element contribution fails for bitwise operators</a></li>
               <li><a href="#c59-2">Sum of AND of all subarrays: per-bit runs</a></li>
               <li><a href="#c59-3">Sum of OR of all subarrays: per-bit complement</a></li>
               <li><a href="#c59-4">Sum of XOR of all subarrays: odd-parity subarrays</a></li>
-              <li><a href="#c59-5">Now solvable: CF 1879D and CF 1567B</a></li>
+              <li><a href="#c59-8">Contest extension: sum of XOR × length of subarray</a></li>
+              <li><a href="#c59-5">Codeforces 1879D — sum of XOR function</a></li>
+              <li><a href="#c59-9">mex &amp; XOR construction</a></li>
               <li><a href="#c59-6">Homework</a></li>
             </ol>
           </div>
         </details>
       </div>
       <div class="nav-foot">
-        <span>168 concepts</span>
+        <span>171 concepts</span>
         <a href="#top">Back to top ↑</a>
       </div>
     </aside>
@@ -5911,6 +5914,28 @@ for (int x : a) ans ^= x;   // pairs vanish; the single one remains</code></pre>
           </details>
 
           <details>
+            <summary>Why element contribution fails for bitwise operators</summary>
+            <div class="content" id="c59-7">
+              <div class="note">Individual-element contribution (Session 54) does not transfer: you cannot factor an element out of an AND/OR/XOR. Bitwise operators act bit by bit, so contribution must be counted <em>per bit</em>, not per element.</div>
+              <div class="example">
+                <strong>The failed attempt</strong>
+                <p>Element 2 sits in 6 subarrays of a 4-element array — but knowing that tells you nothing, because <code>(2 &amp; 3) + (2 &amp; 5) = 2 + 0 = 2</code> while <code>2 &amp; (3 + 5) = 2 &amp; 8 = 0</code>. There is no "take 2 common" for AND. The same failure hits OR and XOR: the operator simply does not distribute over the sum.</p>
+              </div>
+              <p>So for every bit b we ask the same question the class kept returning to: <em>in how many subarrays does bit b contribute?</em> — and the answer is always a question about the binary array of bit b (present/absent per element):</p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Operator</th><th>Bit b contributes iff the subarray has…</th><th>Count via</th></tr></thead>
+                  <tbody>
+                    <tr><td>AND</td><td>bit b set in <strong>every</strong> element</td><td>all-ones subarrays: groups of 1s, Σ L(L+1)/2</td></tr>
+                    <tr><td>OR</td><td>bit b set in <strong>at least one</strong> element</td><td>total − all-zero subarrays (groups of 0s)</td></tr>
+                    <tr><td>XOR</td><td>bit b set in an <strong>odd</strong> number of elements</td><td>odd-sum subarrays of the binary array</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <details>
             <summary>Sum of AND of all subarrays: per-bit runs</summary>
             <div class="content" id="c59-2">
               <div class="note">Each bit contributes <code>2^b × (number of subarrays whose AND has bit b set)</code>. For AND, those are subarrays with no gap: inside a run of L consecutive elements all having bit b, there are L(L+1)/2 such subarrays.</div>
@@ -5954,12 +5979,52 @@ ans += oddSubarrays * (1LL &lt;&lt; b);</code></pre>
           </details>
 
           <details>
-            <summary>Now solvable: CF 1879D and CF 1567B</summary>
+            <summary>Contest extension: sum of XOR × length of subarray</summary>
+            <div class="content" id="c59-8">
+              <div class="note">The harder contest version multiplies each subarray's XOR by its length. Per bit, that turns "count odd-sum subarrays" into "sum of lengths of odd-sum subarrays" — maintain, per prefix parity, both the count and the sum of prefix indices.</div>
+              <p>For bit b the contribution is <code>2^b × (sum of lengths of subarrays whose XOR has bit b set)</code>, i.e. subarrays with odd ones in the binary array. Factor 2^b out and the whole problem is: <em>sum of lengths of all odd-sum subarrays</em>.</p>
+              <h3>Framework: ask every index</h3>
+              <p>Go to each right end r and ask: what is the sum of lengths of valid (odd-sum) subarrays ending at r? A subarray (l…r) has length <code>r − (l−1)</code>; writing k = l−1 for the prefix position before it, length = <code>r − k</code>. Valid k are exactly the earlier prefixes of opposite parity to prefix r. So we need, for even and odd prefixes alike: how many there are (<code>cnt</code>) and the sum of their indices (<code>sumK</code>). Then:</p>
+<div class="formula">sum of lengths ending at r  =  cnt[other] × r − sumK[other]</div>
+              <div class="example">
+                <strong>Binary [1, 0, 1, 1] (1-based positions)</strong>
+                <p>Odd-sum subarrays and lengths: [1]=1, [1,0]=2, [1,0,1,1]=4, [0,1]=2, [1]=1, [1]=1 → sum of lengths <strong>11</strong> (the 6 odd subarrays from c59-4). The sweep: at r=4 (prefix parity odd), earlier even prefixes are k=0 and k=3, giving 2×4 − (0+3) = 5 = 1 + 4 ✓.</p>
+              </div>
+<pre><code>// per bit b, bsrc[i] = bit b of a[i]; positions 1-based in formulas
+long long cnt[2] = {1, 0}, sumK[2] = {0, 0};   // empty prefix: parity 0 at k=0
+long long lenSum = 0;
+int parity = 0;
+for (int i = 1; i &lt;= n; i++) {
+    parity ^= bsrc[i];
+    int other = parity ^ 1;
+    lenSum += cnt[other] * i - sumK[other];  // Σ (i − k) over valid k
+    cnt[parity]++;  sumK[parity] += i;
+}
+ans += lenSum * (1LL &lt;&lt; b);</code></pre>
+              <p>This is the same "valid subarrays ending at you" framework as zero-sum/k-sum counting (Sessions 31, 56), with one extra accumulator. The instructor left the implementation to students — the framework is the takeaway. <span class="badge">Implementation practice</span></p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Codeforces 1879D — sum of XOR function</summary>
             <div class="content" id="c59-5">
-              <div class="note">With per-bit contribution for XOR in hand, two previously-hard problems become direct applications — the class flagged them as "can we solve these now?"</div>
+              <div class="note">With per-bit contribution for XOR understood, the contest's "sum of XOR function" problem becomes a direct application — the class flagged it as "can we solve this now?"</div>
+              <p>Depending on the variant, the length-multiplied form (previous dropdown) is the same reduction with index sums maintained. Either way there is no new idea beyond c59-4/c59-8.</p>
               <div class="links">
                 <div class="link-block"><a href="https://codeforces.com/contest/1879/problem/D" target="_blank" rel="noopener">Codeforces 1879D</a></div>
-                <div class="link-block"><a href="https://codeforces.com/contest/1567/problem/B" target="_blank" rel="noopener">Codeforces 1567B</a></div>
+              </div>
+            </div>
+          </details>
+
+          <details>
+            <summary>mex &amp; XOR construction <span class="badge">HOMEWORK</span></summary>
+            <div class="content" id="c59-9">
+              <div class="note">The problem discussed at the end of class: construct the shortest array whose mex equals a and whose XOR equals b. Only the term "mex" was explained in class; the construction is homework.</div>
+              <h3>mex: minimum excluded</h3>
+              <p><code>mex(S)</code> is the smallest non-negative integer <em>not</em> in S. Examples from class: mex{0, 1, 2} = 2 (0 and 1 present, 2 absent); mex{0, 1, 2, 4, 5, 7, 11} = 3 — it does not matter whether larger values are present or absent; mex{1, 2} = 0; if {0, 1, …, n−1} are all present, mex = n.</p>
+              <div class="handoff">Homework statement: generate an array such that mex of all its elements equals a and the XOR of all its elements equals b, and find the shortest possible such array. The construction was not worked out in class — instructor said it would be discussed after students try it, and that regular homework (3–5 problems per class) resumes from this session.</div>
+              <div class="links">
+                <div class="link-block"><a href="https://codeforces.com/contest/1567/problem/B" target="_blank" rel="noopener">Codeforces 1567B — mex / XOR construction (from the session notes)</a></div>
               </div>
             </div>
           </details>
@@ -5973,6 +6038,7 @@ ans += oddSubarrays * (1LL &lt;&lt; b);</code></pre>
                 <div class="link-block"><a href="https://codeforces.com/problemset/problem/467/B" target="_blank" rel="noopener">Codeforces 467B</a></div>
                 <div class="link-block"><a href="https://codeforces.com/problemset/problem/1527/A" target="_blank" rel="noopener">Codeforces 1527A</a></div>
               </div>
+              <div class="handoff">Announced at the end of class: regular homework resumes from this session (3–5 problems per class). A bits-manipulation contest was scheduled for the next day, and the "mind-reading" number trick was promised for the next class.</div>
             </div>
           </details>
         </div>
