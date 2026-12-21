@@ -5474,7 +5474,7 @@ auto C = [&amp;](int n, int r) -&gt; long long {
       <section class="session" id="session-51">
         <p class="date">Nov 27, 2026 · Session - 51</p>
         <h2>Counting in PnC</h2>
-        <p class="subtitle">Last session's three rules (addition, multiplication, bijection) applied to 7-digit numbers of every flavour, then arrangements of people with the tie-and-gap methods. Every number below was recomputed; two in the class notes did not survive checking and are corrected inline.</p>
+        <p class="subtitle">Last session's three rules (addition, multiplication, bijection) applied to 7-digit numbers of every flavour, then arrangements of people with the tie-and-gap methods. Every number below was recomputed and brute-force checked against the transcript.</p>
 
         <div class="notes">
           <details open>
@@ -5494,12 +5494,11 @@ auto C = [&amp;](int n, int r) -&gt; long long {
                 </table>
               </div>
               <h3>d1) Odd, no repetition — the two-ends trap</h3>
-              <p>Filling left-to-right strands the last digit (it must end up odd with whatever remains). Filling right-to-left strands the first (may not be 0). So: constrained positions first — last digit odd (5 ways), first digit (8: non-zero, ≠ last), then the middle five digits from the remaining 7 digits: 7·6·5·4·3. Total 5 × 8 × 7×6×5×4×3 = <strong>100800</strong>.</p>
-              <div class="note">Correction: the class notes' product ends "…× 4 × 5"; the last factor counts the remaining digits and is 3 (7 digits minus the odd last, the first, and the four placed middles). Recomputed value: 100800.</div>
+              <p>Filling left-to-right strands the last digit (it must end up odd with whatever remains). Filling right-to-left strands the first (may not be 0). So: constrained positions first — last digit odd (5 ways), first digit (8: non-zero, ≠ last), then the middle five digits from the remaining <strong>8</strong> digits (10 minus the two already placed): 8·7·6·5·4. Total 5 × 8 × 8×7×6×5×4 = <strong>268800</strong> — the instructor's product, confirmed by brute-force enumeration.</p>
               <h3>e1) Even, no repetition — case on the 0</h3>
               <p>Last digit 0 (1 way): 9 × 8×7×6×5×4 = 60480. Last digit non-zero even (4 ways): first digit 8 (non-zero ≠ last), remaining five from 8 digits: 8×7×6×5×4 per choice → 4 × 53760 = 215040. <strong>Total 275520.</strong> The split exists because 0 is the only even digit the first position cannot use.</p>
               <h3>f) Contains digit 5 — bijection</h3>
-              <p>Repetition allowed: total 9×10⁶ − no-5-at-all 8×9⁶. No repetition: total 9·9·8·7·6·5·4 − invalid 8·8·7·6·5·4·3 (first digit 8 ways ≠0,≠5; then 8 remaining digits ≠5 each step). Subtracting the complement beats placing a 5 "somewhere".</p>
+              <p>Repetition allowed: total 9×10⁶ − no-5-at-all 8×9⁶ = 4,748,472. No repetition: total 9·9·8·7·6·5·4 − invalid 8·8·7·6·5·4·3 (first digit 8 ways ≠0,≠5; then 8 remaining digits ≠5 each step). Subtracting the complement beats placing a 5 "somewhere": the direct approach (choose a position for a designated 5, fill freely) gives 1×10⁶ + 6×9×10⁵ = 6,400,000 — overcounting every number containing two or more 5s, once per extra 5.</p>
               <h3>g) Palindrome</h3>
               <p>Repetition is forced (a no-repeat palindrome of length 7 would need matched pairs). Free positions: first (9, ≠0) and the next three (10 each); the rest are mirrors. <strong>9 × 10³.</strong></p>
               <h3>h) Divisible by 4 <span class="badge">HOMEWORK</span></h3>
@@ -5525,6 +5524,7 @@ auto C = [&amp;](int n, int r) -&gt; long long {
               <p>2 choices of end × 9! for the rest.</p>
               <h3>g) Exactly one of A, B at an extreme</h3>
               <p>Bijection: (A at an extreme) + (B at an extreme) − 2×(both at extremes) = 2×9! + 2×9! − 2×(2×8!) = <strong>4 × 9! − 4 × 8! = 1,290,240</strong>. Directly: choose which of A/B and which end (2 × 2 = 4), put anyone except the partner at the other end (8 choices), arrange the middle 8: 4 × 8 × 8! — the same number. A third route in class fixed the two extreme slots first (<sup>2</sup>C<sub>1</sub> × <sup>8</sup>C<sub>1</sub> × 2! × 8!) and agreed.</p>
+              <div class="handoff">Close of class: the instructor framed this as a class-11 PnC brush-up and announced the next topics — stars and bars, inclusion–exclusion, and (emphasised as the most important) the contribution technique. By class vote, the next session would be a post-contest discussion rather than more theory.</div>
             </div>
           </details>
 
