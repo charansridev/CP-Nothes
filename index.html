@@ -154,13 +154,13 @@
   <div class="page">
     <div class="intro">
       <div><p class="eyebrow">Competitive programming / field notes</p><h1>Think it through<span>.</span></h1></div>
-      <div class="intro-meta"><p>Ideas, worked examples, and the details that make them click.</p><span>20 sessions &nbsp; / &nbsp; 175 concepts</span></div>
+      <div class="intro-meta"><p>Ideas, worked examples, and the details that make them click.</p><span>20 sessions &nbsp; / &nbsp; 177 concepts</span></div>
     </div>
     <div class="layout">
     <aside class="sidenav" aria-label="Session navigation">
       <div class="sidenav-head">
         <span class="sidenav-title">Sessions</span>
-        <span class="sidenav-meta">20 · 175 notes</span>
+        <span class="sidenav-meta">20 · 177 notes</span>
       </div>
       <nav class="pills" aria-label="Jump to a session">
         <a class="pill pill-24" href="#session-24" title="Sep 18, 2026 — Prefix Arrays &amp; Range Queries">24</a>
@@ -489,6 +489,8 @@
           <div class="nav-body">
             <a class="nav-overview" href="#session-53">Dec 2, 2026 · overview</a>
             <ol class="nav-list">
+              <li><a href="#c53-6">Contest warm-up: making a binary string alternating</a></li>
+              <li><a href="#c53-7">Contest Problem D: valid ranges on a 2×n grid HOMEWORK</a></li>
               <li><a href="#c53-1">The basic problem: identical objects, distinct groups</a></li>
               <li><a href="#c53-2">Non-negative integer solutions: x₁ + … + xₘ = n</a></li>
               <li><a href="#c53-3">Positive solutions and lower bounds: shift, then count</a></li>
@@ -582,7 +584,7 @@
         </details>
       </div>
       <div class="nav-foot">
-        <span>175 concepts</span>
+        <span>177 concepts</span>
         <a href="#top">Back to top ↑</a>
       </div>
     </aside>
@@ -5545,6 +5547,28 @@ auto C = [&amp;](int n, int r) -&gt; long long {
         <p class="subtitle">n identical objects into m groups: line up n stars, drop m−1 bars between them, and every distribution is one arrangement of n + m − 1 symbols. </p>
 
         <div class="notes">
+          <details>
+            <summary>Contest warm-up: making a binary string alternating</summary>
+            <div class="content" id="c53-6">
+              <div class="note">View a binary string as runs (groups) of equal characters. It is alternating iff every group has size 1. Minimum removals = n − k, where k = number of groups; the number of ways = (product of group sizes) × (n − k)!.</div>
+              <p>Each group of size s must lose s−1 elements, and Σ(s−1) = n − k. Rather than counting deletion <em>processes</em> (a mess), count backwards from the final string — the instructor's key move: <strong>(1)</strong> choose which element survives in each group: the product of group sizes (independent choices); <strong>(2)</strong> remove the other n − k elements in any order: (n − k)! orders. All choices are symmetric, so every final string is reachable in exactly (n−k)! ways. Compute the result modulo M (the class's modular arithmetic).</p>
+              <div class="example">
+                <strong>"00111": groups 2 and 3</strong>
+                <p>Minimum removals = 5 − 2 = 3. Survivors: 2 choices for the kept 0 × 3 for the kept 1 = 6 final results; deletion orders 3! = 6 each. Total <strong>36</strong> ways (brute-force verified).</p>
+              </div>
+              <p>This was contest Problem C, solved in class. Counting groups k is one pass: start k = 1, increment whenever s[i] ≠ s[i−1].</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Contest Problem D: valid ranges on a 2×n grid <span class="badge">HOMEWORK</span></summary>
+            <div class="content" id="c53-7">
+              <div class="note">A 2×n grid with values in 1…2n. Range [L, R] is <em>valid</em> if the binary grid (cell = 1 iff its value ∈ [L, R]) has a path from top-left to bottom-right stepping only on 1s. Count valid ranges. Statement clarified in class; solution deferred.</div>
+              <p>There are (2n)(2n+1)/2 candidate ranges — for n = 4, all 36 pairs. Checking each pair by path search is Ω(n) per pair, O(n³) overall, hopeless for n up to 2×10⁵. In the two grids shown in class the answers were 4 (n = 4: valid ranges (1,5), (1,6), (1,7), (1,8)) and 5 (n = 3: (1,2)…(1,6)) — in both, every valid range started at L = 1, because the path must step on the top-left cell.</p>
+              <div class="handoff">Left as homework: "give it a day and try" — instructor to discuss the solution next class if wanted. Do not expect the efficient characterisation from the statement alone; that was the point of assigning it.</div>
+            </div>
+          </details>
+
           <details open>
             <summary>The basic problem: identical objects, distinct groups</summary>
             <div class="content" id="c53-1">
@@ -5554,6 +5578,10 @@ auto C = [&amp;](int n, int r) -&gt; long long {
               <div class="example">
                 <strong>Example: 5 identical candies, 3 children</strong>
                 <p>C(5 + 3 − 1, 2) = C(7,2) = 21 distributions — <code>**│*│**</code> is (2, 1, 2).</p>
+              </div>
+              <div class="example">
+                <strong>Smallest case from class: 2 apples, 3 groups → 6 ways</strong>
+                <p>(2,0,0), (0,2,0), (0,0,2), (1,1,0), (1,0,1), (0,1,1) — and C(2+3−1, 2) = C(4,2) = 6 ✓. Equivalently the strings are the permutations of 2 stars + 2 bars: 4! / (2!·2!) = 6.</p>
               </div>
               <div class="links"><div class="link-block"><a href="https://cses.fi/problemset/task/1716" target="_blank" rel="noopener">CSES 1716 — the type-problem for this pattern</a></div></div>
             </div>
@@ -5576,9 +5604,10 @@ auto C = [&amp;](int n, int r) -&gt; long long {
 <div class="formula">x₁ + … + xₘ = n,  xᵢ ≥ 1
 ⇔  y₁ + … + yₘ = n − m,  yᵢ ≥ 0        ⇒   C(n − 1, m − 1) solutions</div>
               <p>Mathematically that is the substitution; logically, reserve one star per group and distribute the remaining n − m freely. Lower bounds xᵢ ≥ Lᵢ generalise identically: subtract ΣLᵢ from n, then count non-negative solutions. (Upper bounds xᵢ ≤ Uᵢ do <em>not</em> work this way — they need inclusion-exclusion, Session 54.)</p>
+              <p>The instructor's second, visual route (modified stars and bars): with n stars in a row there are only n−1 gaps <em>between</em> stars. A bar at either end, or two bars in the same gap, creates an empty group — forbidden for positive solutions. So choose the m−1 bars from the n−1 internal gaps: C(n−1, m−1) directly, no substitution needed.</p>
               <div class="example">
-                <strong>Example: positive solutions of x₁+x₂+x₃ = 6</strong>
-                <p>C(6−1, 3−1) = C(5,2) = 10.</p>
+                <strong>Examples: x₁+x₂+x₃ = 6 and = 10, all ≥ 1</strong>
+                <p>C(5,2) = 10 and C(9,2) = 36. By substitution: (0,1,6) for sum 7 becomes (1,2,7) for sum 10 — add the reserved 1s back.</p>
               </div>
             </div>
           </details>
