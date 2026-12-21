@@ -154,13 +154,13 @@
   <div class="page">
     <div class="intro">
       <div><p class="eyebrow">Competitive programming / field notes</p><h1>Think it through<span>.</span></h1></div>
-      <div class="intro-meta"><p>Ideas, worked examples, and the details that make them click.</p><span>20 sessions &nbsp; / &nbsp; 173 concepts</span></div>
+      <div class="intro-meta"><p>Ideas, worked examples, and the details that make them click.</p><span>20 sessions &nbsp; / &nbsp; 175 concepts</span></div>
     </div>
     <div class="layout">
     <aside class="sidenav" aria-label="Session navigation">
       <div class="sidenav-head">
         <span class="sidenav-title">Sessions</span>
-        <span class="sidenav-meta">20 · 173 notes</span>
+        <span class="sidenav-meta">20 · 175 notes</span>
       </div>
       <nav class="pills" aria-label="Jump to a session">
         <a class="pill pill-24" href="#session-24" title="Sep 18, 2026 — Prefix Arrays &amp; Range Queries">24</a>
@@ -524,9 +524,11 @@
           <div class="nav-body">
             <a class="nav-overview" href="#session-56">Dec 8, 2026 · overview</a>
             <ol class="nav-list">
+              <li><a href="#c56-7">Two forms of contribution: individual, and extending</a></li>
               <li><a href="#c56-1">Sum of products of all subarrays: the ending-at-i recurrence</a></li>
               <li><a href="#c56-2">The same flip for sum of subarray sums</a></li>
               <li><a href="#c56-3">Total Appeal of a String: duplicates handled by last occurrence</a></li>
+              <li><a href="#c56-8">Total Appeal via individual contribution (leftmost occurrence)</a></li>
               <li><a href="#c56-4">Every element as a minimum: prev/next smaller + stacks</a></li>
               <li><a href="#c56-5">Sum of subarray minimums HOMEWORK</a></li>
               <li><a href="#c56-6">Homework: sum of AND / OR of all subarrays</a></li>
@@ -580,7 +582,7 @@
         </details>
       </div>
       <div class="nav-foot">
-        <span>173 concepts</span>
+        <span>175 concepts</span>
         <a href="#top">Back to top ↑</a>
       </div>
     </aside>
@@ -5700,6 +5702,18 @@ auto C = [&amp;](int n, int r) -&gt; long long {
         <p class="subtitle">Individual contribution fails for products — so flip the loop: fix the right end and extend. The same flip solves subarray-sum sums, duplicate-aware appeals, and minimums via previous/next smaller elements.</p>
 
         <div class="notes">
+          <details>
+            <summary>Two forms of contribution: individual, and extending</summary>
+            <div class="content" id="c56-7">
+              <div class="note">Detection cue: a problem asking for a <em>sum over all subarrays</em> (O(n²) of them) — compute each piece's contribution instead of enumerating. Two forms: <strong>individual element contribution</strong> (ask every element how many subarrays include it) and <strong>extending the contribution</strong> (each index reuses the previous index's answer).</div>
+              <p>Individual form (Session 54): element i appears in <code>(i+1)(n−i)</code> subarrays — starts ≤ i times ends ≥ i. Extending form: reframe the quantity as "all subarrays <em>ending at i</em>", and notice ending-at-i subarrays are ending-at-(i−1) subarrays extended by a[i], plus [a[i]] itself. The previous guy's answer is recycled, never recomputed.</p>
+              <div class="example">
+                <strong>Extending elsewhere: counting increasing subarrays</strong>
+                <p>Let f(i) = number of increasing subarrays ending at i. If a[i−1] &lt; a[i], every increasing subarray ending at i−1 extends: f(i) = f(i−1) + 1 (the +1 is [a[i]] itself). Otherwise f(i) = 1. For [1, 3, 2, 4]: f = 1, 2, 1, 2 → 6 increasing subarrays total. Same skeleton as the product recurrence below — only the extension rule changes.</p>
+              </div>
+            </div>
+          </details>
+
           <details open>
             <summary>Sum of products of all subarrays: the ending-at-i recurrence</summary>
             <div class="content" id="c56-1">
@@ -5733,17 +5747,61 @@ for (long long x : a) {
             <summary>Total Appeal of a String: duplicates handled by last occurrence</summary>
             <div class="content" id="c56-3">
               <div class="note">Appeal of a string = number of distinct characters. Sum over all substrings by counting, per right end, the <em>new</em> distinct characters each substring gains — duplicates contribute only from their latest occurrence.</div>
-              <p>Extending the ending-at-i idea: substrings ending at position i gain a distinct character exactly at positions after that character's previous occurrence. If <code>prev[i]</code> is the previous index of <code>s[i]</code> (−1 if none), then s[i]'s contribution over all substrings ending at or after i is <code>i − prev[i]</code> — a repeated letter stops counting twice because its earlier occurrence is shadowed by the later one. This is individual contribution with the double-count removed: "extend the array concept, avoid duplicates".</p>
+              <p>Extending the ending-at-i idea: substrings ending at position i gain a distinct character exactly at positions after that character's previous occurrence. If <code>prev[i]</code> is the previous index of <code>s[i]</code> (−1 if none), then s[i]'s contribution over all substrings ending at or after i is <code>i − prev[i]</code> — a repeated letter stops counting twice because its earlier occurrence is shadowed by the later one.</p>
+              <div class="example">
+                <strong>Worked in class: "ABBCA" — ending totals 1, 3, 4, 8, 12</strong>
+                <p>Let E(i) = total appeal of substrings ending at i. E(i) = E(i−1) + (i − prev occurrence). A: 1. B (i=1): prev total 1 + 2 = 3 ("b", "ab" appeals 1+2). Second B (i=2): 3 + 1 = 4 (only "b" itself gains a new B; longer substrings already contain one). C (i=3): 4 + 4 = 8 (every substring ending at C gains C). Last A (i=4): 8 + 4 = 12 (substrings starting after the first A at 0: starts 1–4, so 4 gain a <em>new</em> A; the one starting at 0 already has its A). Total appeal = 1+3+4+8+12 = <strong>28</strong>.</p>
+              </div>
               <div class="links"><div class="link-block"><a href="https://leetcode.com/problems/total-appeal-of-a-string/description/" target="_blank" rel="noopener">LeetCode — Total Appeal of a String</a></div></div>
+            </div>
+          </details>
+
+          <details>
+            <summary>Total Appeal via individual contribution (leftmost occurrence) <span class="badge">HOMEWORK</span></summary>
+            <div class="content" id="c56-8">
+              <div class="note">The same answer by the other form: in each substring, charge its appeal for character c to the <em>leftmost</em> occurrence of c inside it. Occurrence i (previous occurrence p) is leftmost in exactly <code>(i − p) × (n − i)</code> substrings.</div>
+              <p>Leftmost means: the substring includes i and no earlier occurrence of the same character — so its start lies in (p, i], giving <code>i − p</code> choices — while its end can be anywhere from i to n−1, <code>n − i</code> choices (including later occurrences changes nothing; i is still the first). Summing over every occurrence counts each (substring, distinct character) pair exactly once — the duplicate problem disappears by ownership rule, not by tracking.</p>
+              <div class="example">
+                <strong>"ABBCA" by leftmost ownership</strong>
+                <p>A at 0: (0−(−1))×5 = 5. A at 4: (4−0)×1 = 4. B at 1: 2×4 = 8. B at 2: 1×3 = 3. C at 3: 4×2 = 8. Total 5+4+8+3+8 = <strong>28</strong> ✓ — same as the extending computation.</p>
+              </div>
+              <div class="handoff">Set as homework in class: implement Total Appeal this way (individual contribution with the leftmost-occurrence rule) in addition to the extending method.</div>
             </div>
           </details>
 
           <details>
             <summary>Every element as a minimum: prev/next smaller + stacks</summary>
             <div class="content" id="c56-4">
-              <div class="note">For "what's the best (largest) subarray sum where a[i] can be the minimum?", a[i] must be the minimum of every subarray inside (prevSmaller+1 … nextSmaller−1) — monotonic stacks find those boundaries for all i in O(n).</div>
-              <p>Previous smaller element: the nearest index left of i with value &lt; a[i]; next smaller: nearest right with value ≤ a[i] (strictness chosen so each subarray's minimum is attributed to exactly one position — the duplicate rule from the next dropdown). A monotonic increasing stack produces both arrays in one pass each: pop while the stack top is ≥ current (for next-smaller), and the remaining top is the boundary.</p>
-              <p>Inside its range, a[i] can be minimum of (i − L) × (R − i) subarrays, and with prefix sums the best such subarray sum is a[i] × (R − L − 1) when all values are positive — the smashed-together form of the class's "for every element check if this can be min, what's the best sum of subarray we can have?" <span class="badge">Clarification</span></p>
+              <div class="note">Uber Hacktag problem: maximise <code>(sum of subarray) × (minimum of subarray)</code> over all subarrays. Ask every element "if <em>you</em> are the minimum, what's the best value you can offer?" — its stretch is bounded by the previous smaller and next smaller elements.</div>
+              <p>Two forces trade off in any subarray: stretching raises the sum but can only lower (or keep) the minimum. So for a fixed element acting as minimum, the best subarray is the <em>widest</em> one where it stays minimum — everything strictly between its previous smaller element (L) and next smaller element (R). Prefix sums give that range's sum in O(1); the candidate is <code>a[i] × rangeSum</code>; answer is the max over i.</p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>i (a[i])</th><th>Prev smaller L</th><th>Next smaller R</th><th>Widest range</th><th>sum × min</th></tr></thead>
+                  <tbody>
+                    <tr><td>0 (3)</td><td>−1</td><td>1 (the 1)</td><td>[3]</td><td>3 × 3 = 9</td></tr>
+                    <tr><td>1 (1)</td><td>−1</td><td>none</td><td>[3,1,6,4,5,2] sum 21</td><td>21 × 1 = 21</td></tr>
+                    <tr><td>2 (6)</td><td>1</td><td>3 (the 4)</td><td>[6]</td><td>6 × 6 = 36</td></tr>
+                    <tr><td>3 (4)</td><td>1</td><td>5 (the 2)</td><td>[6,4,5] sum 15</td><td>15 × 4 = <strong>60</strong></td></tr>
+                    <tr><td>4 (5)</td><td>3 (the 4)</td><td>5</td><td>[5]</td><td>5 × 5 = 25</td></tr>
+                    <tr><td>5 (2)</td><td>1</td><td>none</td><td>[6,4,5,2] sum 17</td><td>17 × 2 = 34</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>Answer 60.</strong> Duplicates need no care here (unlike the next dropdown): this is a maximum, and two equal minima claiming the same subarray changes nothing.</p>
+              <h3>Getting L and R for everyone: monotonic stack</h3>
+              <p>Previous smaller for all i in one left-to-right pass: keep a stack of indices with increasing values. For current a[i], pop while the stack top's value is ≥ a[i] — those popped elements can never be anyone's previous smaller again, because a[i] is closer and no larger. The surviving top (if any) is the previous smaller; push i. The same idea right-to-left gives next smaller. Each index pushes/pops once: O(n) total.</p>
+<pre><code>vector&lt;int&gt; st, L(n), R(n);
+for (int i = 0; i &lt; n; i++) {
+    while (!st.empty() &amp;&amp; a[st.back()] &gt;= a[i]) st.pop_back();
+    L[i] = st.empty() ? -1 : st.back();   // previous smaller (strict)
+    st.push_back(i);
+}
+st.clear();
+for (int i = n - 1; i &gt;= 0; i--) {
+    while (!st.empty() &amp;&amp; a[st.back()] &gt;= a[i]) st.pop_back();
+    R[i] = st.empty() ? n : st.back();    // next smaller (strict)
+    st.push_back(i);
+}</code></pre>
               <div class="links"><div class="link-block"><a href="https://discuss.codechef.com/t/uber-hacktag-6-march/86496" target="_blank" rel="noopener">CodeChef discuss — Uber Hacktag problem thread (class resource)</a></div></div>
             </div>
           </details>
@@ -5751,7 +5809,11 @@ for (long long x : a) {
           <details>
             <summary>Sum of subarray minimums <span class="badge">HOMEWORK</span></summary>
             <div class="content" id="c56-5">
-              <div class="note">Sum over all subarrays of their minimum = Σ a[i] × (i − prevSmaller) × (nextSmallerOrEqual − i). Be careful with duplicates: use strict inequality on one side and non-strict on the other, or equal minima get counted twice (or zero times).</div>
+              <div class="note">Sum over all subarrays of their minimum = Σ a[i] × (i − L) × (R − i), where L = previous <em>smaller-or-equal</em> index and R = next <em>strictly smaller</em> index. The asymmetric strictness is the duplicate rule: each subarray's minimum is charged to its <strong>leftmost</strong> occurrence.</div>
+              <div class="example">
+                <strong>Worked in class: [3, 1, 2, 4] = 17</strong>
+                <p>3: only itself → 3×1 = 3. 1: stretches over the whole array (no smaller-or-equal left, no smaller right) → 6 subarrays × 1 = 6. 2: L = 1 (the 1), R = none → starts {3} × ends {3,4} = 2 subarrays × 2 = 4. 4: only itself → 4×1 = 4. Total 3 + 6 + 4 + 4 = <strong>17</strong> ✓.</p>
+              </div>
               <div class="example">
                 <strong>The duplicate trap, [2, 2]</strong>
                 <p>Correct sum: [2]+[2]+[2] = 6. If both sides are strict, the subarray [2,2] is claimed by neither index (4, wrong); if both non-strict, by both (8, wrong). One side strict, the other not: exactly one owner.</p>
@@ -5764,7 +5826,7 @@ for (long long x : a) {
             <summary>Homework: sum of AND / OR of all subarrays</summary>
             <div class="content" id="c56-6">
               <div class="note">Same contribution machinery as Session 54, one bit at a time — the bridge to bitwise problems. Picked up and completed in Session 59.</div>
-              <div class="handoff">Homework set in this session: sum of AND of all subarrays; sum of OR of all subarrays.</div>
+              <div class="handoff">Homework set in this session: sum of subarray minimums (above), sum of AND of all subarrays, sum of OR of all subarrays — the last two only via next session's bit-by-bit chapter (instructor: these do not yield to the plain contribution technique; GeeksforGeeks variants/blogs were pointed to if stuck). The combinatorics chapter formally ended here; bit manipulation began next class.</div>
             </div>
           </details>
         </div>
